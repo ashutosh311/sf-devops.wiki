@@ -1,0 +1,70 @@
+# Glossary
+
+Terms, phases, and personas used across this repo.
+
+## SDLC phases (agents)
+
+Invoked in VS Code Copilot via `@slalom-sdlc` and `#sdlc/<phase>`. Run in order; each has an
+entry and exit gate driven by the story's PM-tool status.
+
+| Phase | Agent | Persona(s) | Produces |
+|---|---|---|---|
+| Init | `#sdlc/init` | Any | Project scaffold + `.sdlc/config.json` |
+| Discover | `#sdlc/discover` | BA / SA / FL | Discovery knowledge hub, evidence-backed backlog |
+| Refine | `#sdlc/refine` | BA / FL | Gherkin acceptance criteria + business context |
+| Design | `#sdlc/design` | TA / TL | `sf-discovery.md`, `solution-design.md`, sub-tasks |
+| Build | `#sdlc/build` | Developer | Salesforce metadata under `force-app/` |
+| Test | `#sdlc/test` | Tester / QA | `test-plan.md`, test results |
+| Release | `#sdlc/release` | DevOps | Deployment runbook, release notes, BAU handover |
+
+### Status flow
+
+```
+To Do → [refine] → Ready for Design → [design] → Ready for Build → [build] → Ready for Test → [test] → Done / Defect → [release] → Released
+```
+
+> **Phase boundaries are hard constraints.** `/refine` produces AC only (no solution design);
+> `/design` is the only agent that produces detailed designs and org discovery; `/build` is the
+> only agent that writes to `force-app/`. See `AGENTS.md` for the full rules.
+
+## Personas
+
+| Abbrev | Role |
+|---|---|
+| BA | Business Analyst |
+| SA | Solution Architect |
+| TA | Technical Architect |
+| TL | Tech Lead |
+| FL | Functional Lead |
+| QA | Quality Assurance / Tester |
+
+## Product packages (`tools/slalom-sdlc/`)
+
+| Package | Name | Role |
+|---|---|---|
+| `core` | `@sdlc/core` | Single source of truth: schema, templates, scaffold, JIRA client, standards loader |
+| `vscode` | `slalom-sdlc` | VS Code extension + Copilot chat participant — **primary, supported** |
+| `mcp` | `slalom-sdlc-mcp` | Claude Code MCP server — **experimental** |
+| `cli` | `@sdlc/cli` | Standalone init/reconfigure CLI, packaged as native binaries |
+
+## Key locations
+
+| Path | What |
+|---|---|
+| `devops/standards/` | Coding standards (apex, lwc, omniscript, configuration, data-model, git) |
+| `devops/instructions/` | SDLC agent instruction fragments compiled into `core` |
+| `.github/prompts/sdlc/` | Phase prompt files (read from repo at runtime) |
+| `artifacts/discovery/` | Discovery knowledge hub |
+| `artifacts/{STORY-KEY}/` | Per-story artifacts (refinement, design, test) |
+| `.sdlc/config.json` | Per-project config: PM key/site, status map, sprint length, org alias |
+
+## Salesforce framework classes (must exist before writing Apex)
+
+`TriggerHandler`, `TriggerSettingSelector`, `Logger`, `UnitOfWork`, `StubBuilder` —
+plus `TriggerConfiguration__mdt`, `FeatureToggle__mdt`, and `Log__e` metadata.
+
+## Conventions
+
+- **Branch:** `{type}/{JIRA-KEY}-{short-description}` (e.g. `feat/PROJ-123-account-pricing`).
+- **Commit:** `type(scope): summary` (Conventional Commits, ≤72 chars).
+- **API version:** `62.0`.
