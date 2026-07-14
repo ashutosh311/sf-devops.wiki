@@ -1,75 +1,128 @@
-# Getting Started
+# Getting Started (Contributing & Maintaining)
 
-Day-1 orientation for developers and consultants joining a project on this repo.
+How to develop and maintain the **`slalom-sdlc`** tool — the pnpm/TypeScript monorepo in
+`tools/slalom-sdlc/` that ships the Agentic SDLC as a VS Code / GitHub Copilot extension
+(primary, supported) and an experimental Claude Code MCP server.
 
-## 1. Clone and install hooks
+> This page is for **contributors to the tool**. If you're delivering a Salesforce project
+> *using* the agents, see the delivery rules in the code repo (`AGENTS.md`) instead.
+
+## 1. Prerequisites
+
+- **Node.js** (LTS) and **pnpm** — the workspace uses pnpm workspaces (`workspace:*` deps).
+- **VS Code** with GitHub Copilot — to run/debug the extension.
+- (Optional) A Claude Code install — only if working on the MCP front end.
+
+## 2. Clone and install
 
 ```bash
 git clone git@github.com:Slalom/salesforce-devops.git
-cd salesforce-devops
-sh devops/scripts/install-hooks.sh   # registers .hooks/ via core.hooksPath — run once
-```
-
-The pre-commit hook blocks `System.debug` and trigger-file logic; the commit-msg hook
-validates Conventional Commits and warns if there is no JIRA/PM reference.
-
-## 2. Authenticate a Salesforce org
-
-```bash
-sf org login web --alias my-org --set-default
-```
-
-## 3. Common Salesforce commands
-
-```bash
-sf project deploy start --source-dir force-app/                     # deploy metadata
-sf apex run test --test-level RunLocalTests --result-format human   # Apex tests
-npm run test:unit                                                   # LWC JEST tests
-npm run lint        # ESLint
-npm run lintFix     # ESLint autofix
-```
-
-## 4. Build the SDLC tooling (`tools/slalom-sdlc/`)
-
-```bash
-cd tools/slalom-sdlc
+cd salesforce-devops/tools/slalom-sdlc
 pnpm install
-pnpm build        # builds all packages (core → mcp/vscode/cli)
-pnpm typecheck    # tsc --noEmit across all packages — this is the correctness gate
 ```
 
-> There is **no automated test suite** in `tools/slalom-sdlc` — `pnpm typecheck` is the
-> gate. Always run it after editing `packages/core`, since `vscode`, `mcp`, and `cli`
-> all depend on it via `workspace:*`.
-
-Package a single front end:
+## 3. Core dev loop
 
 ```bash
-cd packages/vscode && pnpm package   # → slalom-sdlc-x.x.x.vsix (install in VS Code)
-cd packages/cli    && pnpm package   # → native binaries (macOS/Windows/Linux)
+pnpm build        # builds all packages in dependency order: core → mcp / vscode / cli
+pnpm typecheck    # tsc --noEmit across all packages — THE correctness gate
+pnpm dev          # watch mode across packages
 ```
 
-## 5. Run the SDLC agents
+> **There is no automated test suite** (no jest/vitest configured). `pnpm typecheck` is the
+> only correctness gate. Because `vscode`, `mcp`, and `cli` all depend on `core` via
+> `workspace:*`, **always run `pnpm typecheck` after editing `core`** — a type change there
+> surfaces breakage in every front end.
 
-In VS Code with GitHub Copilot, use the chat participant **`@slalom-sdlc`** and invoke
-phases with `#sdlc/<phase>`:
+Work on a single package:
+
+```bash
+pnpm -r --filter @sdlc/core build
+pnpm -r --filter @sdlc/core typecheck
+```
+
+## 4. Architecture — where to make a change
 
 ```
-#sdlc/init  →  #sdlc/discover  →  #sdlc/refine  →  #sdlc/design  →  #sdlc/build  →  #sdlc/test  →  #sdlc/release
+packages/
+  core/     @sdlc/core        — single source of truth: config schema (Zod), Handlebars
+                                 prompt templates, scaffold logic, JIRA client, standards
+                                 loader, instruction-cache reader. ALL logic lives here.
+  vscode/   slalom-sdlc       — VS Code extension + Copilot chat participant (@slalom-sdlc)
+                                 — PRIMARY, SUPPORTED
+  mcp/      slalom-sdlc-mcp   — Claude Code MCP server — EXPERIMENTAL
+  cli/      @sdlc/cli         — standalone init/reconfigure CLI, packaged as native binaries
 ```
 
-Each phase has an entry and exit gate driven by the story's status in the PM tool.
-See the phase table in `AGENTS.md` and the [Glossary](Glossary) for the full flow.
+`core` holds the logic; `vscode`, `mcp`, and `cli` are **thin front ends** that call into it.
 
-## 6. Before you write any Apex
+**Adding a new SDLC command / phase** almost always starts in `core` and is then exposed from
+each front end:
 
-Verify the framework classes exist in `force-app/main/default/classes/`
-(`TriggerHandler`, `TriggerSettingSelector`, `Logger`, `UnitOfWork`, `StubBuilder`) and the
-supporting metadata (`TriggerConfiguration__mdt`). If missing, generate them first from the
-patterns in `devops/standards/apex.md`. **Read the relevant `devops/standards/*.md` before
-generating any code.**
+| Layer | File(s) to touch |
+|---|---|
+| Logic + template | `packages/core/src/templates/<phase>.ts`, `engine.ts`, `schema.ts` |
+| VS Code | `packages/vscode/src/handlers/<phase>.ts` |
+| MCP | `packages/mcp/src/tools.ts` + `packages/mcp/src/prompts.ts` |
+| CLI | `packages/cli/src/index.ts` |
 
-## Next steps
+### Prompt rendering pipeline
 
-- Hitting an error? → [Troubleshooting](Troubleshooting)
-- Shipping a release? → [Release Runbook](Release-Runbook)
+1. `/init` writes `.sdlc/config.json` into the *client* project (PM key/site, status-name map,
+   sprint length, org alias, enabled phases). Schema: `packages/core/src/schema.ts`.
+2. `engine.ts` → `renderPrompt(phase, config)` compiles the phase's Handlebars template
+   (`packages/core/src/templates/*.ts`) with the resolved config, exposing `phases.<name>`
+   flags and an `instructions` object.
+3. `instructions.deployment` / `.orgImpactAssessment` / `.prerequisiteCheck` are markdown
+   fragments imported from `devops/instructions/*.md` **at build time** and compiled into the
+   bundle as string constants — **not read from disk at runtime**.
+
+> **Two "instructions" locations, not interchangeable:**
+> - `devops/standards/` — coding-standards docs, referenced by name in `AGENTS.md`.
+> - `devops/instructions/` — SDLC-agent fragments compiled into `core` by `engine.ts`.
+>   Editing these requires a **rebuild** to take effect.
+
+## 5. Debug the VS Code extension
+
+Open `tools/slalom-sdlc` in VS Code and launch the extension host (F5 / Run and Debug).
+Invoke the chat participant `@slalom-sdlc` and phases via `#sdlc/<phase>`. Handlers live in
+`packages/vscode/src/handlers/`.
+
+## 6. Run the MCP server locally (against Claude Code)
+
+```bash
+cd tools/slalom-sdlc && pnpm build              # MCP runs the built dist/server.js
+cd packages/mcp && ./setup.sh                    # wires it into a Claude Code session
+```
+
+Source edits do nothing until you rebuild — the server runs `dist/`, not source.
+
+## 7. Instruction auto-update / IP protection (important nuance)
+
+- Templates & instructions are **compiled into the bundle** (`dist/extension.js`), not shipped
+  as plain files — deliberate IP protection.
+- **Only the VS Code extension** (`packages/vscode/src/sync.ts`) checks GitHub Releases daily and
+  populates `~/.slalom-sdlc/instructions-cache/current/` (validated via SHA-256 against
+  `manifest.json`, see `packages/core/src/cache.ts`). `renderPrompt` prefers the cache and falls
+  back to the bundled constant.
+- The **MCP server and CLI never sync** — they run whatever was bundled at their last build.
+  A fix under `devops/instructions/` therefore needs a **separate build/release** for MCP/CLI
+  users to see it. See [Architecture Decisions](Architecture-Decisions).
+
+## 8. Package & release
+
+See the **[Release Runbook](Release-Runbook)** for building the VSIX, CLI binaries, and the
+`instructions.zip` bundle, plus the "which artifacts does my change need" matrix.
+
+## 9. Conventions
+
+- **Branch:** `{type}/{JIRA-KEY}-{short-description}` — e.g. `fix/PROJ-123-tile-wide-pdfs`.
+- **Commit:** Conventional Commits `type(scope): summary` (≤72 chars). Types:
+  `feat fix refactor test chore docs style perf revert ci`.
+- Run `pnpm typecheck` **before** raising a PR; a red typecheck is a blocking failure.
+
+## Troubleshooting
+
+Stuck? See [Troubleshooting](Troubleshooting) — covers the typecheck-rebase gotcha, why `core`
+/ MCP edits "don't show up", why VS Code changes need a repackage, and `devops/instructions/`
+build-time behaviour.

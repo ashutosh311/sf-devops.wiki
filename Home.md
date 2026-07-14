@@ -20,7 +20,7 @@ Human-facing knowledge hub for the Slalom UK&I **salesforce-devops** repository.
 
 ## Pages
 
-- **[Getting Started](Getting-Started)** — auth an org, install hooks, build the tooling, run the SDLC agents.
+- **[Getting Started](Getting-Started)** — contributor/maintainer guide for the `slalom-sdlc` tool: dev loop, architecture, debugging the extension/MCP, conventions.
 - **[Troubleshooting](Troubleshooting)** — common errors and their fixes.
 - **[Release Runbook](Release-Runbook)** — building/packaging the VSIX, CLI binaries, and the instruction bundle.
 - **[Architecture Decisions](Architecture-Decisions)** — lightweight ADRs explaining key design choices.
