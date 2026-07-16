@@ -1,4 +1,7 @@
-# Troubleshooting
+# Developer Troubleshooting
+
+> **Track B · Building the Tool.** Build/typecheck/packaging errors for maintainers. Adopter
+> questions live in the Track A **[FAQ](User-FAQ)**.
 
 Common problems and their fixes. Add new entries as you hit them.
 

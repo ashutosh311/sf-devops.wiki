@@ -4,8 +4,9 @@ How to develop and maintain the **`slalom-sdlc`** tool — the pnpm/TypeScript m
 `tools/slalom-sdlc/` that ships the Agentic SDLC as a VS Code / GitHub Copilot extension
 (primary, supported) and an experimental Claude Code MCP server.
 
-> This page is for **contributors to the tool**. If you're delivering a Salesforce project
-> *using* the agents, see the delivery rules in the code repo (`AGENTS.md`) instead.
+> This page is for **contributors to the tool** (Track B). If you're delivering a Salesforce
+> project *using* the agents, start with the **[Overview](Overview)** and **[Setup Guide](Setup-Guide)**
+> in Track A instead. The agents' delivery rules live in the code repo (`AGENTS.md`).
 
 ## 1. Prerequisites
 
@@ -25,14 +26,23 @@ pnpm install
 
 ```bash
 pnpm build        # builds all packages in dependency order: core → mcp / vscode / cli
-pnpm typecheck    # tsc --noEmit across all packages — THE correctness gate
+pnpm typecheck    # tsc --noEmit across all packages — THE primary correctness gate
 pnpm dev          # watch mode across packages
 ```
 
-> **There is no automated test suite** (no jest/vitest configured). `pnpm typecheck` is the
-> only correctness gate. Because `vscode`, `mcp`, and `cli` all depend on `core` via
-> `workspace:*`, **always run `pnpm typecheck` after editing `core`** — a type change there
-> surfaces breakage in every front end.
+> **`pnpm typecheck` is the primary correctness gate** across every package. Because `vscode`,
+> `mcp`, and `cli` all depend on `core` via `workspace:*`, **always run `pnpm typecheck` after
+> editing `core`** — a type change there surfaces breakage in every front end.
+
+`packages/core` also has a lightweight **render test suite** (Node's built-in runner) covering
+prompt rendering for all templates across every ticket source (JIRA / ADO / LOCAL), status-map
+resolution, and the `/init` question gating:
+
+```bash
+cd packages/core && npm test   # runs `tsup` then `node --test test/*.test.mjs`
+```
+
+Run it after changing templates, the engine, the schema, or the interview questions.
 
 Work on a single package:
 

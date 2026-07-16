@@ -1,5 +1,7 @@
 # Release Runbook
 
+> **Track B · Building the Tool.**
+
 How to build, package, and ship the `tools/slalom-sdlc` product. Run everything from
 `tools/slalom-sdlc/` unless noted.
 
@@ -8,7 +10,9 @@ How to build, package, and ship the `tools/slalom-sdlc` product. Run everything 
 ```bash
 cd tools/slalom-sdlc
 pnpm install
-pnpm typecheck   # must be green — this is the correctness gate (no test suite)
+pnpm typecheck                 # must be green — the primary correctness gate
+cd packages/core && npm test   # render tests: all templates × JIRA/ADO/LOCAL
+cd ../..
 ```
 
 If typecheck fails on a feature branch, see [Troubleshooting](Troubleshooting) (usually a rebase).

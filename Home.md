@@ -1,36 +1,47 @@
-# salesforce-devops Wiki
+# Slalom SDLC — Wiki
 
-Human-facing knowledge hub for the Slalom UK&I **salesforce-devops** repository.
+Welcome to the knowledge hub for **Slalom SDLC**: the AI-assisted delivery tool that runs a full Salesforce project lifecycle — discovery, refinement, design, build, test, and release — from inside VS Code / GitHub Copilot.
 
-> ⚠️ **This Wiki is for humans, not agents.** The AI SDLC agents read their rules
-> from files **in the code repo** (`AGENTS.md`, `.github/copilot-instructions.md`,
-> `devops/standards/*.md`, `.github/prompts/**`). Those are normative, PR-reviewed,
-> and version-locked to the code — **do not copy or move them here**. Use this Wiki
-> only for living, human-facing docs that evolve independently of a code version.
+This Wiki is split into **two tracks**. Pick the one that matches what you're here to do.
 
-## What lives where
+---
 
-| Need | Location |
+## 🧑‍💼 Track A — Using the Tool
+
+For consultants, BAs, functional leads, testers, and anyone **delivering a project with the agents**. No deep coding knowledge required.
+
+| Start here | What you'll learn |
 |---|---|
-| Coding standards (Apex, LWC, OmniStudio, config, data model, git) | Repo → `devops/standards/` |
-| Agent behaviour rules & non-negotiables | Repo → `AGENTS.md`, `.github/copilot-instructions.md` |
-| SDLC agent prompts | Repo → `.github/prompts/sdlc/` |
-| Client / engagement discovery content | Repo → `artifacts/discovery/` (knowledge hub) |
-| **Onboarding, troubleshooting, runbooks, decisions, glossary** | **This Wiki** |
+| **[Overview](Overview)** | What Slalom SDLC is, who it's for, and how the phases fit together |
+| **[Setup Guide](Setup-Guide)** | Step-by-step install & first-run in VS Code (written for non-developers) |
+| **[The Agents & When to Use Each](Agents-Guide)** | What every `/command` does, when to reach for it, and what it produces |
+| **[Choosing Your Ticket Source](Ticket-Sources)** | JIRA, Azure DevOps, or **Local files only** — and how each behaves |
+| **[Workflows & Recipes](Workflows-and-Recipes)** | The typical sprint flow plus common "how do I…" recipes |
+| **[FAQ](User-FAQ)** | Plain-language answers and quick fixes |
 
-## Pages
+**Never used it before?** Go **[Overview](Overview) → [Setup Guide](Setup-Guide) → [The Agents](Agents-Guide)** in order.
 
-- **[Getting Started](Getting-Started)** — contributor/maintainer guide for the `slalom-sdlc` tool: dev loop, architecture, debugging the extension/MCP, conventions.
-- **[Troubleshooting](Troubleshooting)** — common errors and their fixes.
-- **[Release Runbook](Release-Runbook)** — building/packaging the VSIX, CLI binaries, and the instruction bundle.
-- **[Architecture Decisions](Architecture-Decisions)** — lightweight ADRs explaining key design choices.
-- **[Glossary](Glossary)** — SDLC phases, personas, and terms.
+---
 
-## Repository at a glance
+## 🛠️ Track B — Building & Maintaining the Tool
 
-Two things live side by side:
+For engineers working on the `slalom-sdlc` product itself (the pnpm/TypeScript monorepo in `tools/slalom-sdlc/`).
 
-1. **Salesforce consulting delivery repo** — `force-app/` (SFDX metadata), `devops/standards/`, `artifacts/`, `config/`, `pipeline-scripts/`.
-2. **`tools/slalom-sdlc/`** — the Agentic SDLC product: a pnpm/TypeScript monorepo shipping a VS Code / GitHub Copilot extension (primary) and an experimental Claude Code MCP server.
+| Page | What it covers |
+|---|---|
+| **[Contributing & Maintaining](Getting-Started)** | Dev loop, architecture, debugging the extension/MCP, conventions |
+| **[Architecture Decisions](Architecture-Decisions)** | Lightweight ADRs explaining key design choices |
+| **[Release Runbook](Release-Runbook)** | Building/packaging the VSIX, CLI binaries, instruction bundle |
+| **[Developer Troubleshooting](Troubleshooting)** | Build/typecheck/packaging errors and fixes |
 
-**Salesforce API version:** `62.0`.
+---
+
+## 📖 Shared reference
+
+- **[Glossary](Glossary)** — phases, personas, statuses, and terms used across both tracks.
+
+---
+
+## ⚠️ Important — this Wiki is for humans, not agents
+
+The AI agents read their rules from files **in the code repo** — `AGENTS.md`, `.github/copilot-instructions.md`, `devops/standards/*.md`, and `.github/prompts/**`. Those are normative and version-locked to the code. **Don't copy agent rules or coding standards into this Wiki** — link to the repo instead. Use the Wiki for living, human-facing guidance (onboarding, adoption, runbooks, decisions).

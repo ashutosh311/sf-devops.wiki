@@ -9,7 +9,8 @@ entry and exit gate driven by the story's PM-tool status.
 
 | Phase | Agent | Persona(s) | Produces |
 |---|---|---|---|
-| Init | `#sdlc/init` | Any | Project scaffold + `.sdlc/config.json` |
+| About | `/about` | Any | In-chat tool overview & command list |
+| Init | `/init` | Any | Project scaffold + `.sdlc/config.json` |
 | Discover | `#sdlc/discover` | BA / SA / FL | Discovery knowledge hub, evidence-backed backlog |
 | Refine | `#sdlc/refine` | BA / FL | Gherkin acceptance criteria + business context |
 | Design | `#sdlc/design` | TA / TL | `sf-discovery.md`, `solution-design.md`, sub-tasks |
@@ -26,6 +27,20 @@ To Do → [refine] → Ready for Design → [design] → Ready for Build → [bu
 > **Phase boundaries are hard constraints.** `/refine` produces AC only (no solution design);
 > `/design` is the only agent that produces detailed designs and org discovery; `/build` is the
 > only agent that writes to `force-app/`. See `AGENTS.md` for the full rules.
+
+## Ticket sources (ALM modes)
+
+Chosen once during `/init`; every agent adapts. See the user-facing **[Ticket Sources](Ticket-Sources)** page.
+
+| Mode | `alm.tool` | Work items | Status transitions |
+|---|---|---|---|
+| **JIRA** | `JIRA` | JIRA project (Atlassian MCP) | Yes |
+| **Azure DevOps** | `ADO` | ADO project (Azure DevOps MCP) | Yes |
+| **Local files only** | `LOCAL` | Backlog markdown in `artifacts/discovery/04 - Backlog/` | No — file-based |
+
+> The **status flow** above applies to JIRA/ADO. In **Local mode** agents track progress by which
+> files exist (`refinement-notes.md`, `solution-design.md`, …) in the story folder. Local mode
+> also engages automatically if a PM-tool connection is unavailable at run time.
 
 ## Personas
 
@@ -56,7 +71,7 @@ To Do → [refine] → Ready for Design → [design] → Ready for Build → [bu
 | `.github/prompts/sdlc/` | Phase prompt files (read from repo at runtime) |
 | `artifacts/discovery/` | Discovery knowledge hub |
 | `artifacts/{STORY-KEY}/` | Per-story artifacts (refinement, design, test) |
-| `.sdlc/config.json` | Per-project config: PM key/site, status map, sprint length, org alias |
+| `.sdlc/config.json` | Per-project config: `alm.tool` (JIRA/ADO/LOCAL) + key/site or org/project or key prefix, status map, sprint length, org alias |
 
 ## Salesforce framework classes (must exist before writing Apex)
 
