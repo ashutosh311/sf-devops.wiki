@@ -78,7 +78,7 @@ When it finishes, `/init` scaffolds your project. You'll see new files:
 
 ```
 .sdlc/config.json          ← your project settings (PM tool, statuses, org, paths)
-.vscode/mcp.json           ← Salesforce + Atlassian tool connections for Copilot
+.vscode/mcp.json           ← Salesforce DX + your PM tool's MCP connection for Copilot (see Step 5)
 .mcp.json                  ← equivalent config for Claude Code (if you use it)
 devops/standards/          ← Slalom coding standards
 ```
@@ -87,15 +87,92 @@ devops/standards/          ← Slalom coding standards
 
 ---
 
-## Step 5 — Connect the org & PM tool (as needed)
+## Step 5 — Connect the org & PM tool (MCP setup)
 
-- **Salesforce org:** the first time an agent needs your org (design/build/test), you'll be guided to authorise it. You can pre-authorise with:
-  ```
-  sf org login web --alias acme-uat --set-default
-  ```
-- **JIRA:** the Atlassian connection is configured by `/init`. The first agent that reaches JIRA will prompt you to authorise it once.
-- **Azure DevOps:** add the Azure DevOps MCP to `.vscode/mcp.json` (your lead can share the snippet), then reload.
-- **Local files only:** nothing to connect — you're done.
+The agents talk to your Salesforce org and your ticket source through **MCP servers** — small connectors that GitHub Copilot launches on your behalf. `/init` already wrote a `.vscode/mcp.json` for you with the right entries for your chosen ticket source (Step 4); this step is about **authorising** those connections so they actually work, plus what to do for Azure DevOps, which needs one extra manual check.
+
+> **What's an MCP server, in plain terms?** It's a small local helper process that GitHub Copilot starts up so it can safely query Salesforce or your PM tool (read stories, check statuses, run Apex tests) instead of guessing. You don't run or manage it yourself — VS Code does, based on `.vscode/mcp.json`.
+
+### 5a. Salesforce DX MCP (always required, from `/build` onward)
+
+`/init` already added this entry to `.vscode/mcp.json`:
+
+```json
+"Salesforce DX": {
+  "type": "stdio",
+  "command": "npx",
+  "args": ["-y", "@salesforce/mcp", "--orgs", "DEFAULT_TARGET_ORG",
+           "--toolsets", "orgs,metadata,data,users",
+           "--tools", "run_apex_test", "--allow-non-ga-tools"]
+}
+```
+
+`DEFAULT_TARGET_ORG` means "whatever org the Salesforce CLI currently treats as default" — so you need to authorise and default an org **once per machine**:
+
+1. Open a terminal in your project folder.
+2. Run:
+   ```
+   sf org login web --alias acme-uat --set-default
+   ```
+   This opens a browser, you log in to Salesforce, and `sf` remembers it as your default org (`--set-default`).
+3. Back in VS Code, open the **MCP view** (Command Palette → **"MCP: List Servers"**, or the MCP icon shown next to tools in Copilot Chat's Agent Mode) and confirm **"Salesforce DX"** is running/started.
+
+✅ **Check it worked:** in Copilot Chat (Agent Mode), ask something like *"list my Salesforce orgs"* — you should get a real answer, not an error about no default org.
+
+> Working with more than one org (e.g. a Dev Hub + a sandbox)? You can swap `DEFAULT_TARGET_ORG` for a specific alias or username in `.vscode/mcp.json`, or list multiple values comma-separated. See the [Salesforce DX MCP Server docs](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_mcp.htm) for the full flag reference.
+
+### 5b. Atlassian MCP (JIRA projects only)
+
+If you chose **JIRA** in Step 4, `/init` already added this entry:
+
+```json
+"atlassian": {
+  "type": "http",
+  "url": "https://mcp.atlassian.com/v1/mcp"
+}
+```
+
+There's nothing to install — VS Code connects to Atlassian's own hosted MCP server directly. The first time an agent (usually `/discover` or `/refine`) actually calls a JIRA tool:
+
+1. VS Code/Copilot will pop up a browser window asking you to **sign in to Atlassian**.
+2. Log in with the account that has access to your project's Jira site, and **approve** the requested permissions.
+3. The browser tab confirms you're connected — go back to VS Code and re-run the command.
+
+✅ **Check it worked:** ask Copilot Chat *"find Jira issues assigned to me"* — you should see real issues, not an auth error.
+
+> If your organisation requires API tokens instead of the browser sign-in, your Atlassian admin needs to enable that first — see [Atlassian's IDE setup guide](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/setting-up-ides/) for the token-based variant.
+
+### 5c. Azure DevOps MCP (ADO projects only)
+
+If you chose **Azure DevOps** in Step 4, `/init` already added an entry shaped like this (with your real org name filled in):
+
+```json
+"ado": {
+  "type": "stdio",
+  "command": "npx",
+  "args": ["-y", "@azure-devops/mcp", "acme-org", "-d", "core", "work", "work-items",
+           "--authentication", "interactive"]
+}
+```
+
+Unlike Atlassian, this one **does** run a local process (via `npx`), so:
+
+1. **Node.js 20+** must be installed (see the prerequisites table above).
+2. The first time an agent calls an ADO tool, a browser window opens asking you to **sign in with the Microsoft account** that has access to that Azure DevOps organisation.
+3. Sign in and approve — the terminal/MCP process stays connected after that.
+
+✅ **Check it worked:** ask Copilot Chat *"list my Azure DevOps projects"* — you should see your real ADO projects.
+
+> **Double-check the org name.** `/init` derives it from the org URL you gave it (e.g. `https://dev.azure.com/acme-org` → `acme-org`). If you typed the URL slightly differently, open `.vscode/mcp.json` and fix the org name argument by hand. Full reference: [Azure DevOps MCP Server](https://github.com/microsoft/azure-devops-mcp).
+
+### 5d. Local files only
+
+Nothing to connect — `/init` didn't add a PM-tool MCP entry at all. `/refine`, `/design`, etc. read and write directly under `artifacts/discovery/04 - Backlog/`. You still need the **Salesforce DX MCP** (5a) once you reach `/build`.
+
+### If a server won't start
+
+- Command Palette → **"MCP: List Servers"** → select the server → **"Show Output"** for its logs.
+- Most failures are either: Node/npx not on PATH, no default Salesforce org set, or a stale/declined browser auth — retry the sign-in prompt.
 
 ---
 
