@@ -19,6 +19,8 @@ Run them **in order per story**. Refine/design/build/test operate one story at a
 
 > Replace `PROJ-42` with your JIRA key, ADO work-item ID, or local `STORY-001` depending on your **[ticket source](Ticket-Sources)**.
 
+📖 **Full guide for each agent:** [`/discover`](Agent-Discover) · [`/refine`](Agent-Refine) · [`/design`](Agent-Design) · [`/build`](Agent-Build) · [`/test`](Agent-Test) · [`/release`](Agent-Release)
+
 ---
 
 ## Recipe: Start a brand-new project
