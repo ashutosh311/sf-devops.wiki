@@ -2,7 +2,7 @@
 
 > **Track B · Building the Tool.**
 
-How to build, package, and ship the `tools/slalom-sdlc` product. Run everything from
+How to release `tools/slalom-sdlc` and how its version numbers work. Run everything from
 `tools/slalom-sdlc/` unless noted.
 
 ## 0. Pre-flight
@@ -17,54 +17,112 @@ cd ../..
 
 If typecheck fails on a feature branch, see [Troubleshooting](Troubleshooting) (usually a rebase).
 
-## 1. Build everything
+## 1. Releasing is tag-driven — there is no version to bump and no packaging script to run
+
+Every release ships the same three assets together from a single tag: the VS Code extension
+(`.vsix`), the standalone CLI binaries, and the instruction bundle (`instructions.zip` +
+`manifest.json`). `.github/workflows/release.yml` does all of the building and packaging.
+
+1. Merge your changes into `main` as normal.
+2. Decide the right version per the [conventions below](#2-what-to-bump--majorminorpatch-conventions), then tag the merged commit and push the tag:
 
 ```bash
-pnpm build   # builds all packages in order: core → mcp / vscode / cli
+git tag v1.2.3
+git push origin v1.2.3
 ```
 
-## 2. Package the VS Code extension (primary, supported)
+3. The workflow picks up the tag, verifies it's reachable from `main`, builds and typechecks every
+   package, stamps `v1.2.3` into each package's `package.json` and `TOOL_VERSION` (only in the CI
+   working tree — nothing is committed back to the repo), packages the VSIX / CLI binaries /
+   instruction bundle, and publishes them all as one GitHub Release.
+4. All consultants with the extension installed pick up new instructions within 24 hours
+   automatically (see [Architecture Decisions → ADR-003](Architecture-Decisions)). Anyone
+   installing a fresh `.vsix` or CLI binary gets `v1.2.3` baked in.
+
+If a release run fails for an infrastructure reason (not a code problem), re-run it without
+re-tagging via **Actions → Release → Run workflow**, supplying the existing tag.
+
+> Tags must look like `vX.Y.Z` (e.g. `v1.2.3`) and must point to a commit on `main` — the
+> workflow rejects anything else.
+
+**Every `package.json` in the workspace stays checked in at a fixed placeholder, `0.0.0`.** That's
+not a "current version" — it's an intentionally-fake sentinel so a locally-built artifact can
+never be mistaken for an official release. Never hand-edit it. **Version continuity lives
+entirely in your tag history** — check `git tag -l` (or the repo's Releases page) before cutting a
+new one, and bump from whatever the last real tag was.
+
+> This repo's release history predates this scheme: earlier releases used an `instructions-v*`
+> tag (e.g. `instructions-v0.5.0`) and only shipped the instruction bundle, with each package's
+> version bumped and committed by hand. Those old tags stay as-is; the current workflow only
+> triggers on the new `vX.Y.Z` pattern and continues the same numeric sequence (e.g. the release
+> after `instructions-v0.5.0` was `v0.6.0`, not `v0.1.0`).
+
+### Dry-running a release before merging
+
+To validate the exact same pipeline against an unmerged commit (a feature branch, an open PR),
+tag it with a semver pre-release suffix instead of a plain version:
 
 ```bash
-cd packages/vscode && pnpm package   # → slalom-sdlc-x.x.x.vsix
+git tag v1.3.0-rc.1
+git push origin v1.3.0-rc.1
 ```
 
-Ship this `.vsix` to users / the marketplace. **Any change under `packages/vscode`
-(including `extract.ts`, `handlers/`) requires this repackage to reach users.**
+Any tag matching `vX.Y.Z-<suffix>` skips the "must be on main" check and runs the full pipeline,
+publishing a real but **prerelease** GitHub Release (not marked "latest") — so it's never picked
+up by the extension's background sync or by anyone grabbing "latest". These tags don't count
+against the numeric sequence; the next *real* release still picks up from the last plain
+`vX.Y.Z` tag.
 
-## 3. Package the CLI native binaries (if changed)
+## 2. What to bump — MAJOR.MINOR.PATCH conventions
 
-```bash
-cd packages/cli && pnpm package   # → native binaries (macOS / Windows / Linux via pkg)
-```
+The version is a promise about the tool's **public surface**: `.sdlc/config.json` schema, the
+scaffolded `artifacts/` layout, phase commands and their menus, CLI flags, and MCP tool
+signatures. Judge every release against that surface, not against lines-of-code changed.
 
-Only needed when `packages/cli` or `packages/core` changed.
+| Tier | Bump when… | Examples |
+|------|------------|----------|
+| **MAJOR** | An existing project or integration breaks — someone must edit config, migrate files, or relearn a command to keep working | Rename/remove a `config.json` field; remove or rename a phase command; change an MCP tool signature; a scaffold/path change with no migration path for already-scaffolded projects |
+| **MINOR** | New capability, backward-compatible — existing projects keep working untouched | A new sub-command or menu option (e.g. `data-dictionary`); a new optional config field with a sensible default; a new CLI flag; additive template behavior |
+| **PATCH** | Fix or polish, no interface change | Prompt wording fixes; bug fixes; typo corrections in an instruction; a purely mechanical, scaffold-only path change with no behavioral effect |
 
-## 4. Package the instruction bundle (for the auto-sync mechanism)
+**While the tool is pre-1.0 (`0.y.z`):** there is no stability guarantee — by SemVer convention,
+any `0.y` release is allowed to include a breaking change. To keep that honest without freezing
+progress, this repo treats `0.y.z` as:
 
-```bash
-node scripts/package-instructions.mjs --version x.x.x   # → instructions.zip + manifest.json
-```
+- **MINOR (`0.y.0`)** — "may include a breaking change" (per the MAJOR criteria above), called
+  out explicitly in the release notes.
+- **PATCH (`0.y.z`)** — "safe, no breaking change."
 
-Upload `instructions.zip` + `manifest.json` to a **GitHub Release** on `Slalom/salesforce-devops`.
-The VS Code extension checks Releases **daily** and populates
-`~/.slalom-sdlc/instructions-cache/current/`, validated against `manifest.json` via SHA-256.
+Don't cut `v1.0.0` by accident. Do it deliberately, once `.sdlc/config.json`'s schema and the set
+of phase commands are stable enough to promise "no breaking change without a major bump" going
+forward.
 
-> **Front-end asymmetry:** only the VS Code extension performs this sync. The MCP server and
-> CLI never sync — they run whatever was bundled at their last build. A fix under
-> `devops/instructions/` or the templates therefore needs a **separate build/release** for
-> MCP/CLI users to receive it. See [Architecture Decisions](Architecture-Decisions).
+**Keep two things separate from the product version:**
+- `manifest.json`'s `schemaVersion` field (currently `"1"`) versions the **instructions-sync
+  protocol** between the extension and the instruction bundle — bump it only if the bundle's
+  *format or validation* changes, never for content changes. Conflating it with the product
+  version risks breaking older extensions' auto-sync.
+- Pre-release dry-run tags (`vX.Y.Z-rc.N`) validate the pipeline and don't count against the
+  sequence — see above.
 
-## 5. Which artifacts does my change require?
+## 3. Which artifacts does my change require?
 
-| Change touches… | Rebuild VSIX | Rebuild CLI | Repackage instructions.zip |
+The release workflow always builds and publishes all three assets together, but knowing which
+ones actually changed helps you sanity-check a release and write accurate release notes:
+
+| Change touches… | VSIX changes | CLI binaries change | Instructions bundle changes |
 |---|:---:|:---:|:---:|
 | `packages/vscode/**` only | ✅ | — | — |
 | `packages/core/**` | ✅ | ✅ | if templates/instructions changed |
 | `packages/cli/**` | — | ✅ | — |
-| `packages/mcp/**` | — | — | — (rebuild `dist` locally) |
+| `packages/mcp/**` | — | — | — |
 | `devops/instructions/*.md` or phase templates | ✅ | ✅ | ✅ |
 | `.github/prompts/**` (Copilot markdown) | — | — | — (read from repo at runtime) |
+
+> **Front-end asymmetry:** only the VS Code extension performs the daily instructions sync. The
+> MCP server and CLI never sync — they run whatever was bundled at their last build. A fix under
+> `devops/instructions/` or the templates therefore reaches MCP/CLI users only at their **next**
+> release, not automatically. See [Architecture Decisions](Architecture-Decisions).
 
 ## Salesforce deployment (client delivery side)
 
