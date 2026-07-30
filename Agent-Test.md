@@ -19,6 +19,19 @@
 
 `/test` closes the loop between what the business agreed (`/refine`'s Gherkin AC) and what was actually built (`/build`'s implementation). It converts each acceptance-criteria scenario into an executable test case, guides you through running it in the sandbox, and only lets the story reach **Done** once everything passes — raising defects for anything that doesn't.
 
+## Menu options
+
+Running `@slalom-sdlc /test` with no arguments opens a two-step picker:
+
+1. **Mode** — **Local** or **ALM**; see **[Ticket Sources](Ticket-Sources)**.
+2. **Scope** — a specific story key, or everything currently in **Ready for Test**.
+
+Unlike Discover/Refine/Design/Build, `/test` has no Data Dictionary option — the dictionary's
+fidelity ladder stops at Build's **Physical** tier.
+
+**Shortcut:** typing a story key directly (e.g. `@slalom-sdlc /test PROJ-42`) skips straight to
+ALM mode for that story.
+
 ## What it does
 
 1. **Prerequisite gate.** Confirms `implementation-record.md` exists and the story status is **Ready for Test** before starting.

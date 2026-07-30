@@ -21,6 +21,24 @@
 
 It is deliberately **not** a technical agent — if you ask it "how should we build this?", it will redirect you to `/design`.
 
+## Menu options
+
+Running `@slalom-sdlc /refine` with no arguments opens a picker in three steps:
+
+1. **Action** — *Refine a story* (the flow below), or **Data Dictionary** — build/maintain
+   the shared object-reference data dictionary at **Inferred** fidelity (attributes implied
+   by the acceptance criteria; API names marked `(proposed)`). See
+   **[Data Dictionary](Agent-Discover#data-dictionary--a-capability-shared-across-four-agents)**
+   for how this fits with Discover/Design/Build.
+2. **Mode** (only if you picked "Refine a story") — **Local** or **ALM**; see **[Ticket Sources](Ticket-Sources)**.
+3. **Scope** — Local mode lets you refine all eligible stories, one epic, or hand-picked
+   stories; ALM mode lets you enter a specific key or refine everything currently in
+   **Backlog** status.
+
+**Shortcuts:** typing a story key directly (e.g. `@slalom-sdlc /refine PROJ-42`) skips straight
+to ALM mode for that story; typing `@slalom-sdlc /refine data-dictionary` (or `dd`) skips
+straight to the Data Dictionary flow.
+
 ## What it does
 
 1. **Detects mode.** If your PM tool (JIRA/ADO) MCP is connected and you gave a story key, it runs in **ALM mode** — fetching the real ticket, checking its status, and later transitioning it. If not connected, it runs in **Local mode** — reading/writing entirely within `artifacts/04 - Backlog/`, keyed by the backlog Story ID (e.g. `STORY-001`). See **[Ticket Sources](Ticket-Sources)** for the full comparison.

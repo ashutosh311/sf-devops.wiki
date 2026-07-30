@@ -42,13 +42,38 @@ Invoke a sub-skill directly, e.g. `@slalom-sdlc /discover process-session`, or j
 | `synthesize` | Summarises themes, insights, and patterns across processed sessions into a current-state narrative |
 | `analyze` | Ranks pain points, checks requirement coverage, compares solution options |
 | `conflict-check` | Surfaces contradictions between sessions and registers before they become rework |
-| `manage-backlog` | Seeds the `Backlog Tracker.xlsx` with evidence-backed epics and stories from the registers |
+| `manage-backlog` (also available as `generate-backlog`) | Seeds the `Backlog Tracker.xlsx` with evidence-backed epics and stories from the registers |
+| `generate-functional-requirements` | Fills in missing Functional Requirements on backlog stories, aligned to discovery evidence |
+| `generate-solution-comments` | Fills in missing Solution Notes on backlog stories, aligned to discovery evidence |
 | `registers-to-stories` | A faster bridge straight from register entries to story candidates |
+| `data-dictionary` | Seeds the shared object-reference **data dictionary** at **Conceptual** fidelity — business entities and attributes, no API names yet. See **Data Dictionary** below. |
 | `push-backlog` | **The only step that creates real tickets.** Reads your reviewed Excel file, writes it into the local markdown backlog, creates the epics/stories in JIRA or ADO, and archives the Excel file. Irreversible — the PM tool becomes the source of truth afterwards. |
 | `sync-pm` | Pulls current PM tool status back into the repo as a read-only snapshot |
 | `compose-deliverable` | Generates a client-facing document (executive readout, technical handoff) from what's in the hub |
 | `hub-audit` | Checks knowledge hub completeness and whether you're ready to move to the next phase |
 | `whats-next` | "Where are we, and what should I do next?" — a full orientation of the current state |
+
+### Data Dictionary — a capability shared across four agents
+
+**Data Dictionary is not its own top-level agent.** It's a shared sub-command offered
+as a menu option inside **Discover, Refine, Design, and Build** — the same command,
+running at a different **fidelity** depending on which agent invoked it:
+
+| Invoked from | Fidelity | What it captures |
+|---|---|---|
+| **Discover** (`data-dictionary`, this page) | Conceptual | Business entities and attributes only — no API names, field types, or permission sets |
+| **[Refine](Agent-Refine)** | Inferred | Attributes implied by the acceptance criteria; API names marked `(proposed)` |
+| **[Design](Agent-Design)** | Logical | Proposed API names/types, intended permission-set access, validation rules from the solution design |
+| **[Build](Agent-Build)** | Physical | Reconciled against deployed `force-app/` metadata and the live org (needs the Salesforce DX MCP) |
+
+Each run **upgrades** the same per-object file under `artifacts/data-dictionary/objects/` rather
+than starting a new one — see `devops/standards/data-dictionary.md` for the full format and
+merge rules. Choosing it opens the dictionary prompt pre-filled in Copilot Chat; make sure
+**Agent mode** is selected before pressing Enter, since it needs to read/write files (and, for
+Build's Physical fidelity, query the org).
+
+**Shortcuts** — you don't have to go through the menu: typing `@slalom-sdlc /discover data-dictionary`
+(or the shorter `dd` / `datadictionary`) jumps straight to it from any of the four agents.
 
 ## What you get (outcomes)
 

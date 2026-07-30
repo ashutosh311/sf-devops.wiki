@@ -21,6 +21,22 @@
 
 It handles **both stories and bugs**: for a story it implements the agreed `solution-design.md`; for a bug it resolves the fix via JIRA/ADO first (comments, linked pages), falling back to local artifacts only if the PM tool has nothing.
 
+## Menu options
+
+Running `@slalom-sdlc /build` with no arguments opens a picker in three steps:
+
+1. **Action** — *Build a story* (the flow below), or **Data Dictionary** — reconcile the shared
+   object-reference data dictionary to **Physical** fidelity against both the deployed `force-app/`
+   metadata and the live org (needs the **Salesforce DX MCP** connected). See
+   **[Data Dictionary](Agent-Discover#data-dictionary--a-capability-shared-across-four-agents)**
+   for how this fits with Discover/Refine/Design.
+2. **Mode** (only if you picked "Build a story") — **Local** or **ALM**; see **[Ticket Sources](Ticket-Sources)**.
+3. **Scope** — a specific story key, or everything currently in **Ready for Build**.
+
+**Shortcuts:** typing a story key directly (e.g. `@slalom-sdlc /build PROJ-42`) skips straight
+to ALM mode for that story; typing `@slalom-sdlc /build data-dictionary` (or `dd`) skips
+straight to the Data Dictionary flow.
+
 ## What it does
 
 1. **Prerequisite gate.** Confirms the ticket is actually in **Ready for Build** status before doing anything (ALM mode) — or, in Local mode, that `solution-design.md` exists locally.

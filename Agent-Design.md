@@ -19,6 +19,22 @@
 
 `/design` is the **technical readiness gate**, and the **only** agent in the whole pipeline that is allowed to produce a detailed technical solution. It takes a story with agreed acceptance criteria (from `/refine`, or an existing brownfield story) and turns it into a concrete, reviewable plan: what org discovery revealed, what the data model/automation/UI/security approach will be, and how the work should be broken into implementation sub-tasks — all *before* a single line of code is written.
 
+## Menu options
+
+Running `@slalom-sdlc /design` with no arguments opens a picker in three steps:
+
+1. **Action** — *Design a story* (the flow below), or **Data Dictionary** — build/maintain
+   the shared object-reference data dictionary at **Logical** fidelity (proposed API names/types,
+   intended permission-set access, validation rules from the solution design). See
+   **[Data Dictionary](Agent-Discover#data-dictionary--a-capability-shared-across-four-agents)**
+   for how this fits with Discover/Refine/Build.
+2. **Mode** (only if you picked "Design a story") — **Local** or **ALM (JIRA/ADO)**; see **[Ticket Sources](Ticket-Sources)**.
+3. **Scope** — a specific story/epic key, or everything currently in **Ready for Design**.
+
+**Shortcuts:** typing a story key directly (e.g. `@slalom-sdlc /design PROJ-42`) skips straight
+to ALM mode for that story; typing `@slalom-sdlc /design data-dictionary` (or `dd`) skips
+straight to the Data Dictionary flow.
+
 ## What it does
 
 1. **Detects mode** (ALM vs Local) the same way `/refine` does — see **[Ticket Sources](Ticket-Sources)**.
