@@ -44,7 +44,7 @@ At each step, **review what the agent proposes** before it writes to your PM too
 ## Recipe: I don't have JIRA/ADO — work locally
 
 1. `@slalom-sdlc /init` → choose **Local files only**, set a prefix like `LOCAL`.
-2. `@slalom-sdlc /discover` → build the backlog under `artifacts/discovery/04 - Backlog/`.
+2. `@slalom-sdlc /discover` → build the backlog under `artifacts/04 - Backlog/`.
 3. `@slalom-sdlc /refine STORY-001` → writes `refinement-notes.md` into the story folder.
 4. `@slalom-sdlc /design STORY-001` → writes `solution-design.md` alongside it.
 5. Continue with `/build`, `/test`, `/release` — all file-based, no external accounts.

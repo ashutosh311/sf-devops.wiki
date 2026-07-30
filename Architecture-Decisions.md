@@ -93,7 +93,7 @@ discovery, disconnected/secure environments, demos).
 tool-neutral render context (`almTool`, `statusMap`, `projectKey`, `pmToolName`, `pmMcp`) so a
 single set of templates serves all three, branching tool-specific calls with `{{#eq almTool "ADO"}}`.
 LOCAL carries no status map and falls back to a built-in `DEFAULT_STATUS_MAP`; agents run purely
-from backlog files under `artifacts/discovery/04 - Backlog/stories/{EPIC-ID}/{STORY-KEY}/` and
+from backlog files under `artifacts/04 - Backlog/stories/{EPIC-ID}/{STORY-KEY}/` and
 perform no status transitions. Local mode also engages automatically at run time when a PM-tool
 MCP is unavailable.
 

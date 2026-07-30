@@ -33,7 +33,7 @@ The tool runs **entirely from files in your repo** — no JIRA, no ADO, no exter
 - **What you connect:** nothing. During `/init` you just choose a **key prefix** (e.g. `LOCAL`) used to name your story folders (`LOCAL-001`, `LOCAL-002`, …).
 - **Where work lives:** the discovery backlog under
   ```
-  artifacts/discovery/04 - Backlog/
+  artifacts/04 - Backlog/
     _index.md                                  ← the backlog index
     epics/{EPIC-ID}.md                         ← epic narratives
     stories/{EPIC-ID}/{STORY-KEY}/             ← one folder per story

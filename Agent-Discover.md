@@ -10,7 +10,7 @@
 | **Phase / timing** | Start of an engagement, or the start of any sprint that needs new backlog |
 | **Runs across** | The whole engagement/backlog — not one story at a time |
 | **Input** | Workshop transcripts, notes, slides, diagrams, a client brief — any combination, pasted or dropped into the repo |
-| **Output** | A structured **discovery knowledge hub** under `artifacts/discovery/`, and — only when you explicitly ask — tickets pushed to your PM tool |
+| **Output** | A structured **discovery knowledge hub** under `artifacts/`, and — only when you explicitly ask — tickets pushed to your PM tool |
 | **PM tool required?** | No — works fully offline. Only two of its sub-skills (`push-backlog`, `sync-pm`) need JIRA/ADO connected |
 
 ---
@@ -54,11 +54,11 @@ Invoke a sub-skill directly, e.g. `@slalom-sdlc /discover process-session`, or j
 
 | Artifact | Where | What it's for |
 |---|---|---|
-| Session notes | `artifacts/discovery/01 - Sessions/` | Processed record of each workshop |
-| Registers (pain points, systems, stakeholders, RAID) | `artifacts/discovery/00 - Registers/` | Structured, evidence-level source data |
-| Current/future-state narratives | `artifacts/discovery/02 - Current State/`, `03 - Future State/` | Synthesised story of "how it works now" and "where we're headed" |
-| `Backlog Tracker.xlsx` + `MVP Scope.md` | `artifacts/discovery/04 - Backlog/` | The reviewable backlog, before anything is pushed |
-| `push-record.md` | `artifacts/discovery/04 - Backlog/pushed/` | Proof the backlog was pushed, and when |
+| Session notes | `artifacts/01 - Sessions/` | Processed record of each workshop |
+| Registers (pain points, systems, stakeholders, RAID) | `artifacts/00 - Registers/` | Structured, evidence-level source data |
+| Current/future-state narratives | `artifacts/02 - Current State/`, `03 - Future State/` | Synthesised story of "how it works now" and "where we're headed" |
+| `Backlog Tracker.xlsx` + `MVP Scope.md` | `artifacts/04 - Backlog/` | The reviewable backlog, before anything is pushed |
+| `push-record.md` | `artifacts/04 - Backlog/pushed/` | Proof the backlog was pushed, and when |
 | Epics/stories in JIRA or ADO | Your PM tool | The actual tickets `/refine` will pick up next |
 
 ## Example use-cases

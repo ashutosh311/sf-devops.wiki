@@ -23,7 +23,7 @@ It is deliberately **not** a technical agent — if you ask it "how should we bu
 
 ## What it does
 
-1. **Detects mode.** If your PM tool (JIRA/ADO) MCP is connected and you gave a story key, it runs in **ALM mode** — fetching the real ticket, checking its status, and later transitioning it. If not connected, it runs in **Local mode** — reading/writing entirely within `artifacts/discovery/04 - Backlog/`, keyed by the backlog Story ID (e.g. `STORY-001`). See **[Ticket Sources](Ticket-Sources)** for the full comparison.
+1. **Detects mode.** If your PM tool (JIRA/ADO) MCP is connected and you gave a story key, it runs in **ALM mode** — fetching the real ticket, checking its status, and later transitioning it. If not connected, it runs in **Local mode** — reading/writing entirely within `artifacts/04 - Backlog/`, keyed by the backlog Story ID (e.g. `STORY-001`). See **[Ticket Sources](Ticket-Sources)** for the full comparison.
 2. **Gathers context.** Reads the story description, comments, the parent epic, and (carefully) sibling stories in the same sprint/epic — for the *business* context only, never copying whatever technical state those siblings happen to be in.
 3. **Validates against INVEST** (Independent, Negotiable, Valuable, Estimable, Small, Testable). If the story fails — usually because it's too large or has unresolved questions — it proposes a **split** into smaller stories and helps you write AC for each.
 4. **Resolves open questions.** Surfaces ambiguities and asks you to confirm business decisions rather than guessing.

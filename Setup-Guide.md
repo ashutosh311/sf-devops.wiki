@@ -167,7 +167,7 @@ Unlike Atlassian, this one **does** run a local process (via `npx`), so:
 
 ### 5d. Local files only
 
-Nothing to connect — `/init` didn't add a PM-tool MCP entry at all. `/refine`, `/design`, etc. read and write directly under `artifacts/discovery/04 - Backlog/`. You still need the **Salesforce DX MCP** (5a) once you reach `/build`.
+Nothing to connect — `/init` didn't add a PM-tool MCP entry at all. `/refine`, `/design`, etc. read and write directly under `artifacts/04 - Backlog/`. You still need the **Salesforce DX MCP** (5a) once you reach `/build`.
 
 ### If a server won't start
 

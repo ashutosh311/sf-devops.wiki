@@ -36,7 +36,7 @@ Chosen once during `/init`; every agent adapts. See the user-facing **[Ticket So
 |---|---|---|---|
 | **JIRA** | `JIRA` | JIRA project (Atlassian MCP) | Yes |
 | **Azure DevOps** | `ADO` | ADO project (Azure DevOps MCP) | Yes |
-| **Local files only** | `LOCAL` | Backlog markdown in `artifacts/discovery/04 - Backlog/` | No — file-based |
+| **Local files only** | `LOCAL` | Backlog markdown in `artifacts/04 - Backlog/` | No — file-based |
 
 > The **status flow** above applies to JIRA/ADO. In **Local mode** agents track progress by which
 > files exist (`refinement-notes.md`, `solution-design.md`, …) in the story folder. Local mode
@@ -69,7 +69,7 @@ Chosen once during `/init`; every agent adapts. See the user-facing **[Ticket So
 | `devops/standards/` | Coding standards (apex, lwc, omniscript, configuration, data-model, git) |
 | `devops/instructions/` | SDLC agent instruction fragments compiled into `core` |
 | `.github/prompts/sdlc/` | Phase prompt files (read from repo at runtime) |
-| `artifacts/discovery/` | Discovery knowledge hub |
+| `artifacts/` | Discovery knowledge hub |
 | `artifacts/{STORY-KEY}/` | Per-story artifacts (refinement, design, test) |
 | `.sdlc/config.json` | Per-project config: `alm.tool` (JIRA/ADO/LOCAL) + key/site or org/project or key prefix, status map, sprint length, org alias |
 
