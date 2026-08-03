@@ -2,7 +2,7 @@
 
 > **Track A · Using the Tool.** A step-by-step, no-assumptions walkthrough for using Slalom SDLC from **Claude Code** instead of VS Code. If you already followed the **[Setup Guide](Setup-Guide)** for VS Code, most of this will feel familiar — same agents, same `.sdlc/config.json`, different front door.
 
-This is a **one-time setup** per machine (plus a quick `/init` per project). Budget ~10 minutes the first time.
+This is a **one-time setup** per machine (plus a quick `/init` per project). Setup Time ~10 minutes the first time.
 
 > **VS Code / GitHub Copilot remains the primary, fully-supported way to run Slalom SDLC.** Claude Code is a supported alternative for teams that prefer it — same engine, same standards, same artifacts. If you're not sure which to use, the [Setup Guide](Setup-Guide) is the default recommendation.
 
