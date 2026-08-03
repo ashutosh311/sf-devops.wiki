@@ -4,7 +4,7 @@
 >
 > **Prefer Claude Code?** This guide is VS Code-specific. See **[Claude Code Setup](Claude-Code-Setup)** instead — it's a plugin install, not a VSIX.
 
-This is a **one-time setup** per machine (plus a quick `/init` per project). Budget ~10–15 minutes the first time.
+This is a **one-time setup** per machine (plus a quick `/init` per project). Setup Time ~10–15 minutes the first time.
 
 ---
 
