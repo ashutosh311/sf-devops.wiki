@@ -19,9 +19,10 @@ If typecheck fails on a feature branch, see [Troubleshooting](Troubleshooting) (
 
 ## 1. Releasing is tag-driven — there is no version to bump and no packaging script to run
 
-Every release ships the same three assets together from a single tag: the VS Code extension
-(`.vsix`), the standalone CLI binaries, and the instruction bundle (`instructions.zip` +
-`manifest.json`). `.github/workflows/release.yml` does all of the building and packaging.
+Every release ships the same four assets together from a single tag: the VS Code extension
+(`.vsix`), the standalone CLI binaries, the instruction bundle (`instructions.zip` +
+`manifest.json`), and the Claude Code plugin. `.github/workflows/release.yml` does all of the
+building and packaging.
 
 1. Merge your changes into `main` as normal.
 2. Decide the right version per the [conventions below](#2-what-to-bump--majorminorpatch-conventions), then tag the merged commit and push the tag:
@@ -34,10 +35,18 @@ git push origin v1.2.3
 3. The workflow picks up the tag, verifies it's reachable from `main`, builds and typechecks every
    package, stamps `v1.2.3` into each package's `package.json` and `TOOL_VERSION` (only in the CI
    working tree — nothing is committed back to the repo), packages the VSIX / CLI binaries /
-   instruction bundle, and publishes them all as one GitHub Release.
+   instruction bundle / plugin, **republishes the `plugin-dist` branch**, and publishes the
+   assets as one GitHub Release.
 4. All consultants with the extension installed pick up new instructions within 24 hours
-   automatically (see [Architecture Decisions → ADR-003](Architecture-Decisions)). Anyone
-   installing a fresh `.vsix` or CLI binary gets `v1.2.3` baked in.
+   automatically (see [Architecture Decisions → ADR-003](Architecture-Decisions)). Claude Code
+   users get the update — plugin *and* instructions together — on their next
+   `claude plugin update slalom-sdlc@slalom`. Anyone installing a fresh `.vsix` or CLI binary
+   gets `v1.2.3` baked in.
+
+> **`plugin-dist` is CI-owned.** It's a generated branch holding only the assembled plugin —
+> never commit to it, merge it into `main`, or delete it. Deleting it breaks
+> `claude plugin install`/`update` for everyone until the next release recreates it. See
+> [Architecture Decisions → ADR-007](Architecture-Decisions).
 
 If a release run fails for an infrastructure reason (not a code problem), re-run it without
 re-tagging via **Actions → Release → Run workflow**, supplying the existing tag.
@@ -69,9 +78,10 @@ git push origin v1.3.0-rc.1
 
 Any tag matching `vX.Y.Z-<suffix>` skips the "must be on main" check and runs the full pipeline,
 publishing a real but **prerelease** GitHub Release (not marked "latest") — so it's never picked
-up by the extension's background sync or by anyone grabbing "latest". These tags don't count
-against the numeric sequence; the next *real* release still picks up from the last plain
-`vX.Y.Z` tag.
+up by the extension's background sync or by anyone grabbing "latest". For the same reason it
+**skips republishing `plugin-dist`** — the plugin is assembled and verified, but a dry run must
+never become what Claude Code users install. These tags don't count against the numeric
+sequence; the next *real* release still picks up from the last plain `vX.Y.Z` tag.
 
 ## 2. What to bump — MAJOR.MINOR.PATCH conventions
 
@@ -107,22 +117,25 @@ forward.
 
 ## 3. Which artifacts does my change require?
 
-The release workflow always builds and publishes all three assets together, but knowing which
+The release workflow always builds and publishes all four assets together, but knowing which
 ones actually changed helps you sanity-check a release and write accurate release notes:
 
-| Change touches… | VSIX changes | CLI binaries change | Instructions bundle changes |
-|---|:---:|:---:|:---:|
-| `packages/vscode/**` only | ✅ | — | — |
-| `packages/core/**` | ✅ | ✅ | if templates/instructions changed |
-| `packages/cli/**` | — | ✅ | — |
-| `packages/mcp/**` | — | — | — |
-| `devops/instructions/*.md` or phase templates | ✅ | ✅ | ✅ |
-| `.github/prompts/**` (Copilot markdown) | — | — | — (read from repo at runtime) |
+| Change touches… | VSIX changes | CLI binaries change | Instructions bundle changes | Plugin changes |
+|---|:---:|:---:|:---:|:---:|
+| `packages/vscode/**` only | ✅ | — | — | — |
+| `packages/core/**` | ✅ | ✅ | if templates/instructions changed | ✅ |
+| `packages/cli/**` | — | ✅ | — | — |
+| `packages/mcp/**` | — | — | — | ✅ |
+| `plugin/**` (manifest, slash commands) | — | — | — | ✅ |
+| `devops/instructions/*.md` or phase templates | ✅ | ✅ | ✅ | ✅ |
+| `.github/prompts/**` (Copilot markdown) | — | — | — (read from repo at runtime) | — |
 
-> **Front-end asymmetry:** only the VS Code extension performs the daily instructions sync. The
-> MCP server and CLI never sync — they run whatever was bundled at their last build. A fix under
-> `devops/instructions/` or the templates therefore reaches MCP/CLI users only at their **next**
-> release, not automatically. See [Architecture Decisions](Architecture-Decisions).
+> **Front-end asymmetry:** only the VS Code extension performs the daily instructions sync, and
+> only the CLI never syncs at all — it runs whatever was bundled at its last build, so a fix
+> under `devops/instructions/` or the templates reaches CLI users only at their **next** release.
+> The Claude Code plugin sits in between: no background sync, but `claude plugin update` picks
+> up the same fix immediately, because the plugin's server bundle is rebuilt with current
+> templates on every release. See [Architecture Decisions](Architecture-Decisions).
 
 ## Salesforce deployment (client delivery side)
 

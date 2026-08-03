@@ -43,10 +43,15 @@ while protecting the IP.
 validated against `manifest.json` via SHA-256 (`packages/core/src/cache.ts`). `renderPrompt`
 prefers the cached template/instruction and falls back to the bundled constant if absent/invalid.
 
-**Consequence:** the **MCP server and CLI never sync** — they only benefit from a warm cache if
-the VS Code extension populated it on the same machine; otherwise they run what was bundled at
-their last build. A fix under `devops/instructions/` needs a **separate build/release** to reach
-MCP/CLI users. See the artifact matrix in [Release Runbook](Release-Runbook).
+**Consequence:** the **CLI never syncs** — it only benefits from a warm cache if the VS Code
+extension populated it on the same machine; otherwise it runs what was bundled at its last
+build, and a fix under `devops/instructions/` needs a **separate build/release** to reach CLI
+users. See the artifact matrix in [Release Runbook](Release-Runbook).
+>
+> **Update — see ADR-007.** The Claude Code plugin closes this gap for Claude Code users: every
+> release rebuilds the plugin's server bundle with current templates baked in, so
+> `claude plugin update` *is* the instruction update. The asymmetry above now applies to the CLI
+> only, not to "everything except VS Code" as originally decided here.
 
 ---
 
@@ -101,3 +106,37 @@ MCP is unavailable.
 (never `{{jira.statusMap.*}}` or `{{project.jiraKey}}`), or ADO/LOCAL configs render blank cells —
 the engine guard now catches the legacy form. Adding a new phase means adding its Local-mode and
 ADO branches too. See the user-facing **[Ticket Sources](Ticket-Sources)**.
+
+---
+
+## ADR-007 — Claude Code ships as a plugin, not a clone-and-build script
+
+**Context:** the original Claude Code distribution model (recorded when the MCP server was
+first built) was "clone the repo, build locally, register with `claude mcp add`" — no registry,
+access gated by existing repo permissions. That got the server *installed* but left it with
+**no update path**: the release workflow built `packages/mcp` and discarded the output, so a
+user who ran the setup script once was frozen on that day's templates indefinitely.
+
+**Decision:** ship the MCP server as a Claude Code **plugin** instead. A repo-root
+`.claude-plugin/marketplace.json` declares the `slalom` marketplace; its one entry is a
+`git-subdir` source pointing at a generated **`plugin-dist`** branch, republished by
+`.github/workflows/release.yml` on every `vX.Y.Z` tag with the plugin manifest, slash commands,
+and a freshly built server bundle. Install is `claude plugin marketplace add` +
+`claude plugin install`; update is `claude plugin update`. Plugin source lives on `main` at
+`tools/slalom-sdlc/plugin/` — the built server is never committed there, only to `plugin-dist`.
+
+Because `/init`'s setup interview can't be a static Handlebars-rendered chat prompt and still
+give Claude Code users the same guarantees VS Code's `showInputBox`/`showQuickPick` sequence
+gives VS Code users, `/init` also moved to driving [MCP
+elicitation](https://modelcontextprotocol.io/specification/server/elicitation) forms directly
+from the server (`packages/mcp/src/elicit.ts`) wherever the client supports it, falling back to
+the old conversational flow otherwise. Both surfaces share one question list
+(`packages/core/src/questions.ts`) and one config assembler
+(`packages/core/src/config-builder.ts`).
+
+**Consequence:** access control is unchanged in substance — installing the plugin still clones
+the private repo, so repo permissions remain the gate. The clone-and-build path survives only as
+the **development** workflow (`packages/mcp/setup.sh` says so explicitly); registering it that
+way alongside the plugin causes a name collision (`slalom-sdlc` twice) — see
+[Troubleshooting](Troubleshooting). `plugin-dist` is CI-owned: never commit to it, merge it, or
+delete it. See [Release Runbook](Release-Runbook) for the packaging/publish steps.

@@ -2,7 +2,7 @@
 
 How to develop and maintain the **`slalom-sdlc`** tool — the pnpm/TypeScript monorepo in
 `tools/slalom-sdlc/` that ships the Agentic SDLC as a VS Code / GitHub Copilot extension
-(primary, supported) and an experimental Claude Code MCP server.
+(primary, supported) and as a Claude Code plugin wrapping the MCP server.
 
 > This page is for **contributors to the tool** (Track B). If you're delivering a Salesforce
 > project *using* the agents, start with the **[Overview](Overview)** and **[Setup Guide](Setup-Guide)**
@@ -12,7 +12,7 @@ How to develop and maintain the **`slalom-sdlc`** tool — the pnpm/TypeScript m
 
 - **Node.js** (LTS) and **pnpm** — the workspace uses pnpm workspaces (`workspace:*` deps).
 - **VS Code** with GitHub Copilot — to run/debug the extension.
-- (Optional) A Claude Code install — only if working on the MCP front end.
+- (Optional) A Claude Code install — only if working on the MCP/plugin front end.
 
 ## 2. Clone and install
 
@@ -60,9 +60,15 @@ packages/
                                  loader, instruction-cache reader. ALL logic lives here.
   vscode/   slalom-sdlc       — VS Code extension + Copilot chat participant (@slalom-sdlc)
                                  — PRIMARY, SUPPORTED
-  mcp/      slalom-sdlc-mcp   — Claude Code MCP server — EXPERIMENTAL
+  mcp/      slalom-sdlc-mcp   — Claude Code MCP server, shipped inside the plugin
   cli/      @sdlc/cli         — standalone init/reconfigure CLI, packaged as native binaries
+plugin/     Claude Code plugin source (manifest, .mcp.json, commands/) — the built
+            server is added by scripts/package-plugin.mjs, never committed
 ```
+
+The repo-root `.claude-plugin/marketplace.json` publishes that plugin, sourced from the
+generated **`plugin-dist`** branch (see [Release Runbook](Release-Runbook)). `plugin-dist` is
+CI-owned — never commit to it, merge it, or delete it.
 
 `core` holds the logic; `vscode`, `mcp`, and `cli` are **thin front ends** that call into it.
 
@@ -100,12 +106,41 @@ Invoke the chat participant `@slalom-sdlc` and phases via `#sdlc/<phase>`. Handl
 
 ## 6. Run the MCP server locally (against Claude Code)
 
+This is the **contributor** path — quick iteration on `core`/`mcp` source without packaging a
+plugin. It is **not** how end users install the tool any more; that's the plugin (Step 6a below).
+
 ```bash
 cd tools/slalom-sdlc && pnpm build              # MCP runs the built dist/server.js
 cd packages/mcp && ./setup.sh                    # wires it into a Claude Code session
 ```
 
-Source edits do nothing until you rebuild — the server runs `dist/`, not source.
+Source edits do nothing until you rebuild — the server runs `dist/`, not source. `setup.sh`
+registers the server at **user scope** under the name `slalom-sdlc` — the same name the plugin
+uses — so if you also have the plugin installed, remove one or you'll see every tool twice:
+
+```bash
+claude mcp remove slalom-sdlc          # drop the manual registration
+# or
+claude plugin uninstall slalom-sdlc    # drop the plugin
+```
+
+### 6a. Build and test the plugin itself
+
+To exercise the actual install path — the plugin, not the dev registration:
+
+```bash
+cd tools/slalom-sdlc
+pnpm -r build
+node scripts/package-plugin.mjs --version 0.0.0-dev   # → dist/plugin/
+claude plugin validate dist/plugin
+claude plugin marketplace add /absolute/path/to/salesforce-devops --scope local
+claude plugin install slalom-sdlc@<marketplace-name> --scope local
+```
+
+`dist/plugin/` is the exact tree that ships to users: the plugin manifest and `commands/*.md`
+from `plugin/`, plus the built `packages/mcp/dist/server.js` copied in as `server/server.js`
+(deliberately without its sourcemap — a sourcemap would put the prompt templates on disk in
+plain text). Remove the local marketplace/plugin when you're done testing.
 
 ## 7. Instruction auto-update / IP protection (important nuance)
 
@@ -115,9 +150,12 @@ Source edits do nothing until you rebuild — the server runs `dist/`, not sourc
   populates `~/.slalom-sdlc/instructions-cache/current/` (validated via SHA-256 against
   `manifest.json`, see `packages/core/src/cache.ts`). `renderPrompt` prefers the cache and falls
   back to the bundled constant.
-- The **MCP server and CLI never sync** — they run whatever was bundled at their last build.
-  A fix under `devops/instructions/` therefore needs a **separate build/release** for MCP/CLI
-  users to see it. See [Architecture Decisions](Architecture-Decisions).
+- The **CLI never syncs** — it runs whatever was bundled at its last build, and needs a
+  **separate release** for a `devops/instructions/` fix to reach CLI users.
+- The **Claude Code plugin** doesn't sync in the background either, but a fix reaches it as
+  soon as the user runs `claude plugin update` — every release rebuilds the server bundle with
+  the current templates baked in, so updating the plugin *is* the instruction update. See
+  [Architecture Decisions](Architecture-Decisions).
 
 ## 8. Package & release
 

@@ -16,6 +16,23 @@ No. Discovery, refinement, and design are built for functional/less-technical pe
 **Q: Which command do I run first?**
 `/init` (once per project). Then `/discover` to build a backlog, or jump to `/refine PROJ-42` if your stories already exist.
 
+## Claude Code
+
+**Q: Can I use this in Claude Code instead of VS Code?**
+Yes — it's installed as a plugin rather than a `.vsix`. See **[Claude Code Setup](Claude-Code-Setup)**.
+
+**Q: How do I install/update it in Claude Code?**
+Install once with `claude plugin marketplace add Slalom/salesforce-devops` then `claude plugin install slalom-sdlc@slalom`. Update later with `claude plugin update slalom-sdlc@slalom`. Full steps in [Claude Code Setup](Claude-Code-Setup).
+
+**Q: Does `/init` work the same way in Claude Code?**
+Better, in one respect: it asks its questions as proper input forms rather than in chat, so nothing gets paraphrased or skipped. Same questions, same resulting config as VS Code.
+
+**Q: Do I still get instruction updates in Claude Code, like the VS Code daily sync?**
+Yes, but it's a command you run rather than something that happens automatically in the background: `claude plugin update slalom-sdlc@slalom` updates the plugin *and* the delivery instructions together, since they're built into the same package.
+
+**Q: I get every command and tool twice in Claude Code.**
+You likely have both the plugin installed **and** an older manual MCP registration from `packages/mcp/setup.sh`. Run `claude mcp remove slalom-sdlc` to drop the manual one.
+
 ## Ticket sources
 
 **Q: We don't use JIRA or Azure DevOps. Can I still use it?**

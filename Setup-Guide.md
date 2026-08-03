@@ -1,6 +1,8 @@
 # Setup Guide — Install Slalom SDLC in VS Code
 
 > **Track A · Using the Tool.** A step-by-step, no-assumptions walkthrough. If a step already looks done on your machine, just skip it.
+>
+> **Prefer Claude Code?** This guide is VS Code-specific. See **[Claude Code Setup](Claude-Code-Setup)** instead — it's a plugin install, not a VSIX.
 
 This is a **one-time setup** per machine (plus a quick `/init` per project). Budget ~10–15 minutes the first time.
 

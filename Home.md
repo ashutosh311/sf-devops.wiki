@@ -1,6 +1,6 @@
 # Slalom SDLC — Wiki
 
-Welcome to the knowledge hub for **Slalom SDLC**: the AI-assisted delivery tool that runs a full Salesforce project lifecycle — discovery, refinement, design, build, test, and release — from inside VS Code / GitHub Copilot.
+Welcome to the knowledge hub for **Slalom SDLC**: the AI-assisted delivery tool that runs a full Salesforce project lifecycle — discovery, refinement, design, build, test, and release — from inside **VS Code / GitHub Copilot** (primary, fully-supported) or **Claude Code** (supported alternative, installed as a plugin).
 
 This Wiki is split into **two tracks**. Pick the one that matches what you're here to do.
 
@@ -13,8 +13,9 @@ For consultants, BAs, functional leads, testers, and anyone **delivering a proje
 | Start here | What you'll learn |
 |---|---|
 | **[Overview](Overview)** | What Slalom SDLC is, who it's for, and how the phases fit together |
-| **[Setup Guide](Setup-Guide)** | Step-by-step install & first-run in VS Code (written for non-developers) |
-| **[The Agents & When to Use Each](Agents-Guide)** | What every `/command` does, when to reach for it, and what it produces — with a [dedicated deep-dive page](Agent-Discover) per agent |
+| **[Setup Guide](Setup-Guide)** | Step-by-step install & first-run in **VS Code** (written for non-developers) |
+| **[Claude Code Setup](Claude-Code-Setup)** | Step-by-step install & first-run in **Claude Code** — installed as a plugin, not a VSIX |
+| **[The Agents & When to Use Each](Agents-Guide)** | What every command does, when to reach for it, and what it produces — with a [dedicated deep-dive page](Agent-Discover) per agent |
 | **[Choosing Your Ticket Source](Ticket-Sources)** | JIRA, Azure DevOps, or **Local files only** — and how each behaves |
 | **[Workflows & Recipes](Workflows-and-Recipes)** | The typical sprint flow plus common "how do I…" recipes |
 | **[FAQ](User-FAQ)** | Plain-language answers and quick fixes |

@@ -59,8 +59,9 @@ Chosen once during `/init`; every agent adapts. See the user-facing **[Ticket So
 |---|---|---|
 | `core` | `@sdlc/core` | Single source of truth: schema, templates, scaffold, JIRA client, standards loader |
 | `vscode` | `slalom-sdlc` | VS Code extension + Copilot chat participant — **primary, supported** |
-| `mcp` | `slalom-sdlc-mcp` | Claude Code MCP server — **experimental** |
+| `mcp` | `slalom-sdlc-mcp` | Claude Code MCP server — shipped inside the `slalom-sdlc` plugin (see `plugin/`) |
 | `cli` | `@sdlc/cli` | Standalone init/reconfigure CLI, packaged as native binaries |
+| *(n/a)* | `plugin/` | Claude Code plugin source (manifest, `.mcp.json`, slash commands) — not a pnpm package, just files copied at package time |
 
 ## Key locations
 
@@ -72,6 +73,8 @@ Chosen once during `/init`; every agent adapts. See the user-facing **[Ticket So
 | `artifacts/` | Discovery knowledge hub |
 | `artifacts/{STORY-KEY}/` | Per-story artifacts (refinement, design, test) |
 | `.sdlc/config.json` | Per-project config: `alm.tool` (JIRA/ADO/LOCAL) + key/site or org/project or key prefix, status map, sprint length, org alias |
+| `.claude-plugin/marketplace.json` | Repo-root manifest publishing the `slalom` marketplace, consumed by `claude plugin marketplace add` |
+| `tools/slalom-sdlc/plugin/` | Claude Code plugin source — manifest, `.mcp.json`, `commands/*.md`. The built server is added at package time (`scripts/package-plugin.mjs`), never committed |
 
 ## Salesforce framework classes (must exist before writing Apex)
 

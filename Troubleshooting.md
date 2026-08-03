@@ -74,6 +74,42 @@ cd tools/slalom-sdlc && pnpm build
 
 ---
 
+## Every SDLC command/tool shows up twice in Claude Code
+
+**Symptom:** you see both `slalom-sdlc:refine` and `mcp__slalom-sdlc__refine` (or the same tool
+listed under two different MCP server names) in the same Claude Code session.
+
+**Cause:** the plugin and a manual dev registration (`packages/mcp/setup.sh`, or a hand-added
+`claude mcp add slalom-sdlc`) are both active — both use the plain name `slalom-sdlc`, so they
+coexist instead of one replacing the other.
+
+**Fix:** keep only one. For a normal delivery setup, keep the plugin and drop the manual one:
+
+```bash
+claude mcp remove slalom-sdlc
+```
+
+For active `core`/`mcp` development, you may prefer the reverse:
+
+```bash
+claude plugin uninstall slalom-sdlc
+```
+
+---
+
+## My changes to `packages/mcp` / `core` don't show up in the Claude Code plugin
+
+**Cause:** the installed plugin runs a server bundle from **`plugin-dist`**, a branch populated
+only by the release workflow. Rebuilding `packages/mcp` locally doesn't touch it.
+
+**Fix:** for local iteration, don't use the plugin — register the built server directly (see
+[Getting Started § 6](Getting-Started)). If you specifically need to test the *plugin* packaging
+itself, build and install it from a local marketplace (Getting Started § 6a) rather than editing
+`plugin-dist` by hand — that branch is CI-owned; see
+[Architecture Decisions → ADR-007](Architecture-Decisions).
+
+---
+
 ## Commit rejected by the git hooks
 
 - **`System.debug` found** → replace with `Logger.info()/warn()/error()`; `System.debug` is never committed.

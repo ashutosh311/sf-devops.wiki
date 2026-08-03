@@ -4,9 +4,9 @@
 
 ## In one sentence
 
-Slalom SDLC is a set of **AI agents inside VS Code** that walk a Salesforce feature through its whole delivery lifecycle — from "we have a vague requirement" to "it's designed, built, tested, and released" — while automatically following Slalom's coding standards and updating your project's tickets.
+Slalom SDLC is a set of **AI agents** that walk a Salesforce feature through its whole delivery lifecycle — from "we have a vague requirement" to "it's designed, built, tested, and released" — while automatically following Slalom's coding standards and updating your project's tickets.
 
-You talk to it in the **GitHub Copilot Chat** panel using simple slash commands like `@slalom-sdlc /refine PROJ-42`.
+You talk to it using simple slash commands, either in the **GitHub Copilot Chat** panel in VS Code (`@slalom-sdlc /refine PROJ-42`) or in **Claude Code**, installed as a plugin (`/slalom-sdlc:refine PROJ-42`). Same agents, same standards, same artifacts — pick whichever tool your team already lives in.
 
 ## Who is it for?
 
@@ -60,4 +60,4 @@ Two helper commands sit outside the pipeline:
 
 ## Next step
 
-👉 **[Set it up in VS Code](Setup-Guide)** (takes ~10 minutes the first time).
+👉 **[Set it up in VS Code](Setup-Guide)** or **[set it up in Claude Code](Claude-Code-Setup)** (either takes ~10 minutes the first time).
