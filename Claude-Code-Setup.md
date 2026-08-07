@@ -14,7 +14,7 @@ This is a **one-time setup** per machine (plus a quick `/init` per project). Set
 |---|---|---|
 | 1 | **Claude Code** (CLI or IDE extension) | Install from [claude.ai/code](https://claude.ai/code); run `claude --version` to confirm |
 | 2 | **Node.js 20+** | Run `node --version`; install the LTS from [nodejs.org](https://nodejs.org) if missing — Claude Code launches the SDLC server as a Node process, so this is required from the start, unlike VS Code where Node only matters once you reach `/build` |
-| 3 | **GitHub access to `Slalom/salesforce-devops`** | You need to be a member; ask your lead if the install step below fails |
+| 3 | **GitHub access to `Slalom/salesforce-devops` over SSH** | You need to be an org member **and** have an SSH key set up — the plugin install (Step 1) clones the private marketplace over SSH. Not sure? Follow **[GitHub SSH Access Setup](GitHub-SSH-Setup)** first (~10 min, non-developer friendly). |
 | 4 | **Salesforce CLI (`sf`)** — only needed for `/build`, `/test`, `/release` | Run `sf --version`; install from [the Salesforce CLI page](https://developer.salesforce.com/tools/salesforcecli) if missing |
 
 > **Just doing discovery/refinement?** You only strictly need items 1–3. The Salesforce CLI matters once you reach design/build.
@@ -30,7 +30,9 @@ claude plugin marketplace add Slalom/salesforce-devops
 claude plugin install slalom-sdlc@slalom
 ```
 
-The first command registers Slalom's plugin marketplace (declared in this repo's `.claude-plugin/marketplace.json`). The second installs the `slalom-sdlc` plugin from it. Because the marketplace points at a private GitHub repo, Claude Code needs to clone it — that's the moment your repo access (item 3 above) is checked.
+The first command registers Slalom's plugin marketplace (declared in this repo's `.claude-plugin/marketplace.json`). The second installs the `slalom-sdlc` plugin from it. Because the marketplace points at a private GitHub repo, Claude Code clones it **over SSH** — that's the moment your repo access (item 3 above) is checked.
+
+> **See `Permission denied (publickey)`, `Repository not found`, or an authentication error here?** That's an SSH-access problem, not a plugin problem. Stop and follow **[GitHub SSH Access Setup](GitHub-SSH-Setup)** — it walks you through creating a key, adding it to GitHub, and (the commonly-missed step) authorising it for Slalom SSO. Then re-run the two commands above.
 
 **Restart Claude Code** for the plugin to take effect.
 
