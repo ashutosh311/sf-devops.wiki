@@ -1,6 +1,6 @@
-# Setup Guide — Install Slalom SDLC in VS Code
+# VS Code Setup — Install Slalom SDLC as an Extension
 
-> **Track A · Using the Tool.** A step-by-step, no-assumptions walkthrough. If a step already looks done on your machine, just skip it.
+> **Track A · Using the Tool (VS Code Extension).** A step-by-step, no-assumptions walkthrough. If a step already looks done on your machine, just skip it.
 >
 > **Prefer Claude Code?** This guide is VS Code-specific. See **[Claude Code Setup](Claude-Code-Setup)** instead — it's a plugin install, not a VSIX.
 
@@ -15,7 +15,7 @@ This is a **one-time setup** per machine (plus a quick `/init` per project). Set
 | 1 | **Visual Studio Code** | Download from [code.visualstudio.com](https://code.visualstudio.com) |
 | 2 | **GitHub Copilot** (active subscription + the VS Code extension) | Install "GitHub Copilot" and "GitHub Copilot Chat" from the VS Code Extensions view; sign in with your GitHub account |
 | 3 | **GitHub access to `Slalom/salesforce-devops`** | You need to be a member; ask your lead if the repo won't load |
-| 4 | **The Slalom SDLC `.vsix` file** | Get the latest from the team (GitHub Release asset or shared drive) |
+| 4 | **The Slalom SDLC VS Code extension (`.vsix` file)** | Get the latest from the team (GitHub Release asset or shared drive) |
 | 5 | **Salesforce CLI (`sf`)** — only needed for `/build`, `/test`, `/release` | Run `sf --version` in a terminal; install from [the Salesforce CLI page](https://developer.salesforce.com/tools/salesforcecli) if missing |
 | 6 | **Node.js (LTS)** — only needed if you use the Salesforce/Atlassian MCPs | Run `node --version`; install the LTS from [nodejs.org](https://nodejs.org) if missing |
 
