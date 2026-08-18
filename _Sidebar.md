@@ -5,6 +5,7 @@
 - [Setup Guide](Setup-Guide) (VS Code)
 - [Claude Code Setup](Claude-Code-Setup)
   - [GitHub SSH Access Setup](GitHub-SSH-Setup)
+- [Github Copilot Setup](Github-Copilot-Setup)
 - [The Agents](Agents-Guide)
   - [/discover](Agent-Discover)
   - [/refine](Agent-Refine)
