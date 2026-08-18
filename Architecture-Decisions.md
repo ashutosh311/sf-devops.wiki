@@ -140,3 +140,21 @@ the **development** workflow (`packages/mcp/setup.sh` says so explicitly); regis
 way alongside the plugin causes a name collision (`slalom-sdlc` twice) — see
 [Troubleshooting](Troubleshooting). `plugin-dist` is CI-owned: never commit to it, merge it, or
 delete it. See [Release Runbook](Release-Runbook) for the packaging/publish steps.
+
+Looking at what the Copilot pack decision parallels — ADR-007 covered the Claude Code plugin. The equivalent decision here is shipping for GitHub Copilot CLI/desktop as a **downloadable zip pack with a shell installer**, rather than an npm package or marketplace listing.
+
+---
+
+## ADR-008 — GitHub Copilot CLI / desktop ships as a downloadable zip pack, not an npm package or marketplace listing
+
+**Context:** the GitHub Copilot CLI and desktop app support custom agents via `~/.copilot/agents/*.agent.md` and a local MCP server registered in `~/.copilot/mcp-config.json`. There is no official Copilot extension marketplace analogous to the VS Code Marketplace or the Claude plugin registry. Options considered were: publish to npm and have users `npm install -g`; ship agent files directly in the repo for consultants to copy by hand; or produce a self-contained zip that installs itself.
+
+There was also an active design question from ADR-007: the Claude Code plugin gave that surface a clean update path (`claude plugin update`), but the Copilot CLI has no equivalent registry command. Whatever distribution mechanism was chosen needed to close the same "frozen on install-day templates" gap.
+
+**Decision:** assemble a self-contained `slalom-sdlc-copilot.zip` as part of the same release workflow that produces the VSIX, the CLI binaries, and the Claude plugin. The zip contains the built MCP server (`server.js` from `packages/mcp/dist/`), the resolved agent profiles (`copilot/agents/*.agent.md` with the server-path token replaced by `__SLALOM_SDLC_SERVER__`), `install.sh`, and `README.md`. The installer copies the server to `~/.copilot/slalom-sdlc/server.js`, writes the agents to `~/.copilot/agents/`, and merges the `slalom-sdlc` entry into `~/.copilot/mcp-config.json` (with `--surface=copilot`). All three steps are idempotent — re-running the installer upgrades in place. The zip is published as a GitHub Release asset alongside the VSIX, so the download URL is always the release page.
+
+Because the agent instructions are compiled into the bundled `server.js`, downloading the new zip and re-running `./install.sh` is the complete update path — the same single-command guarantee as `claude plugin update`, just triggered manually rather than by a registry.
+
+The canonical agent templates live in `copilot/agents/*.agent.md`. The repo-level `.github/agents/*.agent.md` wrappers are **generated** from those templates by `scripts/generate-copilot-agents.mjs`; CI verifies they match on every push. Never hand-edit `.github/agents/` — edit the templates and regenerate.
+
+**Consequence:** updating the pack requires users to download the new release zip and re-run `./install.sh` — there is no silent background refresh (contrast with the VS Code extension's daily sync from ADR-003). This is acceptable because: (a) the Copilot CLI surface is used by a smaller audience who are comfortable with a manual step, and (b) the bundled server always contains current instructions, so a user who upgrades gets everything in one step. For the same reason, `package-copilot.mjs` must run **after** `pnpm -r build` in the release pipeline so the server bundle it copies is the freshly compiled one. The `plugin-dist` branch mechanism (ADR-007) is not used here — the zip is the distribution artifact, not a git ref.
