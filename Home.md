@@ -16,6 +16,7 @@ For consultants, BAs, functional leads, testers, and anyone **delivering a proje
 | **[Setup Guide](Setup-Guide)** | Step-by-step install & first-run in **VS Code** (written for non-developers) |
 | **[Claude Code Setup](Claude-Code-Setup)** | Step-by-step install & first-run in **Claude Code** — installed as a plugin, not a VSIX |
 | **[GitHub SSH Access Setup](GitHub-SSH-Setup)** | One-time SSH key setup so Claude Code can clone Slalom's private plugin marketplace — written for non-developers |
+| **[Github Copilot Setup](Github-Copilot-Setup)** | Step-by-step install & first-run in **Github Copilot App** — installed as a plugin, not a VSIX |
 | **[The Agents & When to Use Each](Agents-Guide)** | What every command does, when to reach for it, and what it produces — with a [dedicated deep-dive page](Agent-Discover) per agent |
 | **[Choosing Your Ticket Source](Ticket-Sources)** | JIRA, Azure DevOps, or **Local files only** — and how each behaves |
 | **[Workflows & Recipes](Workflows-and-Recipes)** | The typical sprint flow plus common "how do I…" recipes |
