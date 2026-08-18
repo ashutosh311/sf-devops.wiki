@@ -13,7 +13,7 @@ For consultants, BAs, functional leads, testers, and anyone **delivering a proje
 | Start here | What you'll learn |
 |---|---|
 | **[Overview](Overview)** | What Slalom SDLC is, who it's for, and how the phases fit together |
-| **[Setup Guide](Setup-Guide)** | Step-by-step install & first-run in **VS Code** (written for non-developers) |
+| **[VS Code Setup](Setup-Guide)** | Step-by-step install & first-run for the **VS Code + GitHub Copilot extension** (written for non-developers) |
 | **[Claude Code Setup](Claude-Code-Setup)** | Step-by-step install & first-run in **Claude Code** — installed as a plugin, not a VSIX |
 | **[GitHub SSH Access Setup](GitHub-SSH-Setup)** | One-time SSH key setup so Claude Code can clone Slalom's private plugin marketplace — written for non-developers |
 | **[Github Copilot Setup](Github-Copilot-Setup)** | Step-by-step install & first-run in **Github Copilot App** — installed as a plugin, not a VSIX |
