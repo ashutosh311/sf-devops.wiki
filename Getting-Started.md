@@ -1,7 +1,7 @@
 # Getting Started (Contributing & Maintaining)
 
-How to develop and maintain the **`slalom-sdlc`** tool — the pnpm/TypeScript monorepo in
-`tools/slalom-sdlc/` that ships the Agentic SDLC as a VS Code / GitHub Copilot extension
+How to develop and maintain the **`otto`** tool — the pnpm/TypeScript monorepo in
+`tools/otto/` that ships the Agentic SDLC as a VS Code / GitHub Copilot extension
 (primary, supported) and as a Claude Code plugin wrapping the MCP server.
 
 > This page is for **contributors to the tool** (Track B). If you're delivering a Salesforce
@@ -18,7 +18,7 @@ How to develop and maintain the **`slalom-sdlc`** tool — the pnpm/TypeScript m
 
 ```bash
 git clone git@github.com:Slalom/salesforce-devops.git
-cd salesforce-devops/tools/slalom-sdlc
+cd salesforce-devops/tools/otto
 pnpm install
 ```
 
@@ -47,21 +47,21 @@ Run it after changing templates, the engine, the schema, or the interview questi
 Work on a single package:
 
 ```bash
-pnpm -r --filter @sdlc/core build
-pnpm -r --filter @sdlc/core typecheck
+pnpm -r --filter @otto/core build
+pnpm -r --filter @otto/core typecheck
 ```
 
 ## 4. Architecture — where to make a change
 
 ```
 packages/
-  core/     @sdlc/core        — single source of truth: config schema (Zod), Handlebars
+  core/     @otto/core        — single source of truth: config schema (Zod), Handlebars
                                  prompt templates, scaffold logic, JIRA client, standards
                                  loader, instruction-cache reader. ALL logic lives here.
-  vscode/   slalom-sdlc       — VS Code extension + Copilot chat participant (@slalom-sdlc)
+  vscode/   slalom-sdlc       — VS Code extension + Copilot chat participant (@otto)
                                  — PRIMARY, SUPPORTED
-  mcp/      slalom-sdlc-mcp   — Claude Code MCP server, shipped inside the plugin
-  cli/      @sdlc/cli         — standalone init/reconfigure CLI, packaged as native binaries
+  mcp/      otto-mcp   — Claude Code MCP server, shipped inside the plugin
+  cli/      @otto/cli         — standalone init/reconfigure CLI, packaged as native binaries
 plugin/     Claude Code plugin source (manifest, .mcp.json, commands/) — the built
             server is added by scripts/package-plugin.mjs, never committed
 ```
@@ -84,7 +84,7 @@ each front end:
 
 ### Prompt rendering pipeline
 
-1. `/init` writes `.sdlc/config.json` into the *client* project (PM key/site, status-name map,
+1. `/init` writes `.otto/config.json` into the *client* project (PM key/site, status-name map,
    sprint length, org alias, enabled phases). Schema: `packages/core/src/schema.ts`.
 2. `engine.ts` → `renderPrompt(phase, config)` compiles the phase's Handlebars template
    (`packages/core/src/templates/*.ts`) with the resolved config, exposing `phases.<name>`
@@ -100,8 +100,8 @@ each front end:
 
 ## 5. Debug the VS Code extension
 
-Open `tools/slalom-sdlc` in VS Code and launch the extension host (F5 / Run and Debug).
-Invoke the chat participant `@slalom-sdlc` and phases via `#sdlc/<phase>`. Handlers live in
+Open `tools/otto` in VS Code and launch the extension host (F5 / Run and Debug).
+Invoke the chat participant `@otto` and phases via `#otto/<phase>`. Handlers live in
 `packages/vscode/src/handlers/`.
 
 ## 6. Run the MCP server locally (against Claude Code)
@@ -110,18 +110,18 @@ This is the **contributor** path — quick iteration on `core`/`mcp` source with
 plugin. It is **not** how end users install the tool any more; that's the plugin (Step 6a below).
 
 ```bash
-cd tools/slalom-sdlc && pnpm build              # MCP runs the built dist/server.js
+cd tools/otto && pnpm build              # MCP runs the built dist/server.js
 cd packages/mcp && ./setup.sh                    # wires it into a Claude Code session
 ```
 
 Source edits do nothing until you rebuild — the server runs `dist/`, not source. `setup.sh`
-registers the server at **user scope** under the name `slalom-sdlc` — the same name the plugin
+registers the server at **user scope** under the name `otto` — the same name the plugin
 uses — so if you also have the plugin installed, remove one or you'll see every tool twice:
 
 ```bash
-claude mcp remove slalom-sdlc          # drop the manual registration
+claude mcp remove otto          # drop the manual registration
 # or
-claude plugin uninstall slalom-sdlc    # drop the plugin
+claude plugin uninstall otto    # drop the plugin
 ```
 
 ### 6a. Build and test the plugin itself
@@ -129,12 +129,12 @@ claude plugin uninstall slalom-sdlc    # drop the plugin
 To exercise the actual install path — the plugin, not the dev registration:
 
 ```bash
-cd tools/slalom-sdlc
+cd tools/otto
 pnpm -r build
 node scripts/package-plugin.mjs --version 0.0.0-dev   # → dist/plugin/
 claude plugin validate dist/plugin
 claude plugin marketplace add /absolute/path/to/salesforce-devops --scope local
-claude plugin install slalom-sdlc@<marketplace-name> --scope local
+claude plugin install otto@<marketplace-name> --scope local
 ```
 
 `dist/plugin/` is the exact tree that ships to users: the plugin manifest and `commands/*.md`
@@ -147,7 +147,7 @@ plain text). Remove the local marketplace/plugin when you're done testing.
 - Templates & instructions are **compiled into the bundle** (`dist/extension.js`), not shipped
   as plain files — deliberate IP protection.
 - **Only the VS Code extension** (`packages/vscode/src/sync.ts`) checks GitHub Releases daily and
-  populates `~/.slalom-sdlc/instructions-cache/current/` (validated via SHA-256 against
+  populates `~/.otto/instructions-cache/current/` (validated via SHA-256 against
   `manifest.json`, see `packages/core/src/cache.ts`). `renderPrompt` prefers the cache and falls
   back to the bundled constant.
 - The **CLI never syncs** — it runs whatever was bundled at its last build, and needs a

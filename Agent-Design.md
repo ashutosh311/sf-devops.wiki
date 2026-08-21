@@ -21,7 +21,7 @@
 
 ## Menu options
 
-Running `@slalom-sdlc /design` with no arguments opens a picker in three steps:
+Running `@otto /design` with no arguments opens a picker in three steps:
 
 1. **Action** — *Design a story* (the flow below), or **Data Dictionary** — build/maintain
    the shared object-reference data dictionary at **Logical** fidelity (proposed API names/types,
@@ -31,8 +31,8 @@ Running `@slalom-sdlc /design` with no arguments opens a picker in three steps:
 2. **Mode** (only if you picked "Design a story") — **Local** or **ALM (JIRA/ADO)**; see **[Ticket Sources](Ticket-Sources)**.
 3. **Scope** — a specific story/epic key, or everything currently in **Ready for Design**.
 
-**Shortcuts:** typing a story key directly (e.g. `@slalom-sdlc /design PROJ-42`) skips straight
-to ALM mode for that story; typing `@slalom-sdlc /design data-dictionary` (or `dd`) skips
+**Shortcuts:** typing a story key directly (e.g. `@otto /design PROJ-42`) skips straight
+to ALM mode for that story; typing `@otto /design data-dictionary` (or `dd`) skips
 straight to the Data Dictionary flow.
 
 ## What it does
@@ -57,10 +57,10 @@ It also supports **Review Mode**: if you run `/design` again on a story that alr
 
 ## Example use-cases
 
-- **A refined story is ready for its technical solution.** Run `@slalom-sdlc /design PROJ-42` — it reads `refinement-notes.md`, inspects the org, and comes back with a proposed data model + automation approach for you to review before anything gets built.
+- **A refined story is ready for its technical solution.** Run `@otto /design PROJ-42` — it reads `refinement-notes.md`, inspects the org, and comes back with a proposed data model + automation approach for you to review before anything gets built.
 - **A brownfield story already sitting in JIRA** with no `/refine` history. Run `/design` directly — it detects there's no local `refinement-notes.md`, gathers everything it needs from JIRA and the org instead, and proceeds.
 - **Reviewing a design a colleague already started.** Run `/design` again on a story that has a `solution-design.md` but is still "Ready for Design" — it enters Review Mode and gap-checks rather than starting over.
-- **Working without JIRA/ADO.** Run `@slalom-sdlc /design STORY-001` — it reads the local `refinement-notes.md`, writes `solution-design.md` into the same backlog folder, and skips any PM-tool actions.
+- **Working without JIRA/ADO.** Run `@otto /design STORY-001` — it reads the local `refinement-notes.md`, writes `solution-design.md` into the same backlog folder, and skips any PM-tool actions.
 
 ## Boundaries — what it won't do
 

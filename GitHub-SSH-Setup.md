@@ -8,7 +8,7 @@ This is a **one-time setup per machine**. Setup Time ~10 minutes. **You don't ne
 
 ## Why do I need this?
 
-Installing the Slalom SDLC plugin runs this command under the hood:
+Installing the Slalom Otto plugin runs this command under the hood:
 
 ```bash
 claude plugin marketplace add Slalom/salesforce-devops

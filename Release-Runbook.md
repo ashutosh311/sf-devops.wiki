@@ -2,13 +2,13 @@
 
 > **Track B · Building the Tool.**
 
-How to release `tools/slalom-sdlc` and how its version numbers work. Run everything from
-`tools/slalom-sdlc/` unless noted.
+How to release `tools/otto` and how its version numbers work. Run everything from
+`tools/otto/` unless noted.
 
 ## 0. Pre-flight
 
 ```bash
-cd tools/slalom-sdlc
+cd tools/otto
 pnpm install
 pnpm typecheck                 # must be green — the primary correctness gate
 cd packages/core && npm test   # render tests: all templates × JIRA/ADO/LOCAL
@@ -40,7 +40,7 @@ git push origin v1.2.3
 4. All consultants with the extension installed pick up new instructions within 24 hours
    automatically (see [Architecture Decisions → ADR-003](Architecture-Decisions)). Claude Code
    users get the update — plugin *and* instructions together — on their next
-   `claude plugin update slalom-sdlc@slalom`. Anyone installing a fresh `.vsix` or CLI binary
+   `claude plugin update otto@slalom`. Anyone installing a fresh `.vsix` or CLI binary
    gets `v1.2.3` baked in.
 
 > **`plugin-dist` is CI-owned.** It's a generated branch holding only the assembled plugin —
@@ -85,7 +85,7 @@ sequence; the next *real* release still picks up from the last plain `vX.Y.Z` ta
 
 ## 2. What to bump — MAJOR.MINOR.PATCH conventions
 
-The version is a promise about the tool's **public surface**: `.sdlc/config.json` schema, the
+The version is a promise about the tool's **public surface**: `.otto/config.json` schema, the
 scaffolded `artifacts/` layout, phase commands and their menus, CLI flags, and MCP tool
 signatures. Judge every release against that surface, not against lines-of-code changed.
 
@@ -103,7 +103,7 @@ progress, this repo treats `0.y.z` as:
   out explicitly in the release notes.
 - **PATCH (`0.y.z`)** — "safe, no breaking change."
 
-Don't cut `v1.0.0` by accident. Do it deliberately, once `.sdlc/config.json`'s schema and the set
+Don't cut `v1.0.0` by accident. Do it deliberately, once `.otto/config.json`'s schema and the set
 of phase commands are stable enough to promise "no breaking change without a major bump" going
 forward.
 

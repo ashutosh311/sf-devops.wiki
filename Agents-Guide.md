@@ -1,10 +1,10 @@
 # The Agents & When to Use Each
 
-> **Track A · Using the Tool.** A reference for every `@slalom-sdlc` command — what it's for, when to reach for it, and what it produces. Each agent below also has its own **full guide** with step-by-step detail and example use-cases — follow the links.
+> **Track A · Using the Tool.** A reference for every `@otto` command — what it's for, when to reach for it, and what it produces. Each agent below also has its own **full guide** with step-by-step detail and example use-cases — follow the links.
 
 **How to invoke:**
-- **VS Code / Copilot Chat** — type `@slalom-sdlc` then the command, e.g. `@slalom-sdlc /refine PROJ-42`
-- **Claude Code** *(see [Claude Code Setup](Claude-Code-Setup))* — type `/slalom-sdlc:` then the command, e.g. `/slalom-sdlc:refine PROJ-42`
+- **VS Code / Copilot Chat** — type `@otto` then the command, e.g. `@otto /refine PROJ-42`
+- **Claude Code** *(see [Claude Code Setup](Claude-Code-Setup))* — type `/otto:` then the command, e.g. `/otto:refine PROJ-42`
 
 Every command below works identically on both — only the invocation syntax differs. For JIRA use the story key (`PROJ-42`); for Azure DevOps use the work-item ID; for Local mode use the backlog Story ID (e.g. `STORY-001`).
 
@@ -36,7 +36,7 @@ Every command below works identically on both — only the invocation syntax dif
 
 **When:** once per project (and again if settings change).
 **You provide:** answers to a short interview (project name, ticket source, sprint length, org alias, standards).
-**You get:** `.sdlc/config.json`, MCP configs, and the standards scaffold.
+**You get:** `.otto/config.json`, MCP configs, and the standards scaffold.
 **See:** the full walkthrough in the **[Setup Guide](Setup-Guide)** and options in **[Ticket Sources](Ticket-Sources)**.
 
 ---

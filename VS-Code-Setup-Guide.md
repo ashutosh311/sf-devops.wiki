@@ -1,4 +1,4 @@
-# VS Code Setup — Install Slalom SDLC as an Extension
+# VS Code Setup — Install Slalom Otto as an Extension
 
 > **Track A · Using the Tool (VS Code Extension).** A step-by-step, no-assumptions walkthrough. If a step already looks done on your machine, just skip it.
 >
@@ -15,7 +15,7 @@ This is a **one-time setup** per machine (plus a quick `/init` per project). Set
 | 1 | **Visual Studio Code** | Download from [code.visualstudio.com](https://code.visualstudio.com) |
 | 2 | **GitHub Copilot** (active subscription + the VS Code extension) | Install "GitHub Copilot" and "GitHub Copilot Chat" from the VS Code Extensions view; sign in with your GitHub account |
 | 3 | **GitHub access to `Slalom/salesforce-devops`** | You need to be a member; ask your lead if the repo won't load |
-| 4 | **The Slalom SDLC VS Code extension (`.vsix` file)** | Get the latest from the team (GitHub Release asset or shared drive) |
+| 4 | **The Slalom Otto VS Code extension (`.vsix` file)** | Get the latest from the team (GitHub Release asset or shared drive) |
 | 5 | **Salesforce CLI (`sf`)** — only needed for `/build`, `/test`, `/release` | Run `sf --version` in a terminal; install from [the Salesforce CLI page](https://developer.salesforce.com/tools/salesforcecli) if missing |
 | 6 | **Node.js (LTS)** — only needed if you use the Salesforce/Atlassian MCPs | Run `node --version`; install the LTS from [nodejs.org](https://nodejs.org) if missing |
 
@@ -31,7 +31,7 @@ This is a **one-time setup** per machine (plus a quick `/init` per project). Set
 4. Choose the **`slalom-sdlc-x.x.x.vsix`** file you downloaded.
 5. When prompted, **reload / restart** VS Code.
 
-✅ **Check it worked:** open the Extensions view (`Cmd+Shift+X`) and confirm **"Slalom SDLC"** is listed and enabled.
+✅ **Check it worked:** open the Extensions view (`Cmd+Shift+X`) and confirm **"Slalom Otto"** is listed and enabled.
 
 ---
 
@@ -46,10 +46,10 @@ Open the folder for your Salesforce project in VS Code (**File → Open Folder�
 ## Step 3 — Find the chat and the agent
 
 1. Open the **Copilot Chat** panel (the chat icon in the Activity Bar, or `Cmd+Ctrl+I` / `Ctrl+Alt+I`).
-2. In the chat box, type **`@slalom-sdlc`** and then a space.
+2. In the chat box, type **`@otto`** and then a space.
 3. Type **`/`** — you'll see the list of agents (`about`, `init`, `discover`, `refine`, `design`, `build`, `test`, `release`).
 
-> Tip: `@slalom-sdlc /about` any time gives you an in-chat cheat-sheet of every command.
+> Tip: `@otto /about` any time gives you an in-chat cheat-sheet of every command.
 
 ---
 
@@ -58,7 +58,7 @@ Open the folder for your Salesforce project in VS Code (**File → Open Folder�
 In the Copilot Chat panel, run:
 
 ```
-@slalom-sdlc /init
+@otto /init
 ```
 
 This starts a short **setup interview**. Here's what it asks and what to answer:
@@ -79,13 +79,13 @@ This starts a short **setup interview**. Here's what it asks and what to answer:
 When it finishes, `/init` scaffolds your project. You'll see new files:
 
 ```
-.sdlc/config.json          ← your project settings (PM tool, statuses, org, paths)
+.otto/config.json          ← your project settings (PM tool, statuses, org, paths)
 .vscode/mcp.json           ← Salesforce DX + your PM tool's MCP connection for Copilot (see Step 5)
 .mcp.json                  ← equivalent config for Claude Code (if you use it)
 devops/standards/          ← Slalom coding standards
 ```
 
-✅ **Check it worked:** confirm `.sdlc/config.json` exists and shows your project name and chosen ticket source.
+✅ **Check it worked:** confirm `.otto/config.json` exists and shows your project name and chosen ticket source.
 
 ---
 
@@ -183,7 +183,7 @@ Nothing to connect — `/init` didn't add a PM-tool MCP entry at all. `/refine`,
 Run:
 
 ```
-@slalom-sdlc /about
+@otto /about
 ```
 
 If you get a friendly overview of the tool and its commands, **you're ready**. 🎉
@@ -194,8 +194,8 @@ If you get a friendly overview of the tool and its commands, **you're ready**. �
 
 The extension quietly refreshes Slalom's latest delivery instructions **once a day** using your GitHub login — you don't have to do anything. To check or force it:
 
-- **Command Palette → "Slalom SDLC: Instruction Status"** — shows the active version and last sync.
-- **Command Palette → "Slalom SDLC: Sync Instructions"** — updates immediately.
+- **Command Palette → "Slalom Otto: Instruction Status"** — shows the active version and last sync.
+- **Command Palette → "Slalom Otto: Sync Instructions"** — updates immediately.
 
 If you're offline or don't have repo access, the tool just uses the instructions bundled into your `.vsix` — nothing breaks.
 

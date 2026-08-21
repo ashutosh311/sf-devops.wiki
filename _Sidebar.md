@@ -1,5 +1,7 @@
 ### [🏠 Home](Home)
 
+> ⭐ **Renamed to Otto** — [Migrating from Slalom SDLC](Migrating-from-Slalom-SDLC)
+
 **🧑‍💼 Using the Tool**
 - [Overview](Overview)
 - [Setup Guide](Setup-Guide) (VS Code)

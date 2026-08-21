@@ -2,21 +2,27 @@
 
 Terms, phases, and personas used across this repo.
 
+## Otto
+
+**Otto** (branded **Slalom Otto**) is the AI delivery tool this repo ships — phase agents plus governance, discovery, and Revenue Cloud skills for Salesforce projects. It was renamed from **Slalom SDLC** (`slalom-sdlc`) at `v1.0.0` because it outgrew "SDLC"; the name nods to the *auto* in automation. Invoked as `@otto` (VS Code), `/otto:<cmd>` (Claude Code plugin), or `/agent otto-<phase>` / `otto:<phase>` (GitHub Copilot). See **[Migrating from Slalom SDLC](Migrating-from-Slalom-SDLC)** if you used the tool under its old name.
+
+> A few identifiers keep the old `slalom-sdlc` name **on purpose** — the VS Code extension package name + participant id, and the `slalom-sdlc-<version>.vsix` release asset — so existing installs upgrade in place. See **ADR-009** in [Architecture Decisions](Architecture-Decisions). These are not leftovers; don't rename them.
+
 ## SDLC phases (agents)
 
-Invoked in VS Code Copilot via `@slalom-sdlc` and `#sdlc/<phase>`. Run in order; each has an
+Invoked in VS Code Copilot via `@otto` and `#otto/<phase>`. Run in order; each has an
 entry and exit gate driven by the story's PM-tool status.
 
 | Phase | Agent | Persona(s) | Produces |
 |---|---|---|---|
 | About | `/about` | Any | In-chat tool overview & command list |
-| Init | `/init` | Any | Project scaffold + `.sdlc/config.json` |
-| Discover | `#sdlc/discover` | BA / SA / FL | Discovery knowledge hub, evidence-backed backlog |
-| Refine | `#sdlc/refine` | BA / FL | Gherkin acceptance criteria + business context |
-| Design | `#sdlc/design` | TA / TL | `sf-discovery.md`, `solution-design.md`, sub-tasks |
-| Build | `#sdlc/build` | Developer | Salesforce metadata under `force-app/` |
-| Test | `#sdlc/test` | Tester / QA | `test-plan.md`, test results |
-| Release | `#sdlc/release` | DevOps | Deployment runbook, release notes, BAU handover |
+| Init | `/init` | Any | Project scaffold + `.otto/config.json` |
+| Discover | `#otto/discover` | BA / SA / FL | Discovery knowledge hub, evidence-backed backlog |
+| Refine | `#otto/refine` | BA / FL | Gherkin acceptance criteria + business context |
+| Design | `#otto/design` | TA / TL | `sf-discovery.md`, `solution-design.md`, sub-tasks |
+| Build | `#otto/build` | Developer | Salesforce metadata under `force-app/` |
+| Test | `#otto/test` | Tester / QA | `test-plan.md`, test results |
+| Release | `#otto/release` | DevOps | Deployment runbook, release notes, BAU handover |
 
 ### Status flow
 
@@ -53,14 +59,14 @@ Chosen once during `/init`; every agent adapts. See the user-facing **[Ticket So
 | FL | Functional Lead |
 | QA | Quality Assurance / Tester |
 
-## Product packages (`tools/slalom-sdlc/`)
+## Product packages (`tools/otto/`)
 
 | Package | Name | Role |
 |---|---|---|
-| `core` | `@sdlc/core` | Single source of truth: schema, templates, scaffold, JIRA client, standards loader |
-| `vscode` | `slalom-sdlc` | VS Code extension + Copilot chat participant — **primary, supported** |
-| `mcp` | `slalom-sdlc-mcp` | Claude Code MCP server — shipped inside the `slalom-sdlc` plugin (see `plugin/`) |
-| `cli` | `@sdlc/cli` | Standalone init/reconfigure CLI, packaged as native binaries |
+| `core` | `@otto/core` | Single source of truth: schema, templates, scaffold, JIRA client, standards loader |
+| `vscode` | `otto` | VS Code extension + Copilot chat participant — **primary, supported** |
+| `mcp` | `otto-mcp` | Claude Code MCP server — shipped inside the `otto` plugin (see `plugin/`) |
+| `cli` | `@otto/cli` | Standalone init/reconfigure CLI, packaged as native binaries |
 | *(n/a)* | `plugin/` | Claude Code plugin source (manifest, `.mcp.json`, slash commands) — not a pnpm package, just files copied at package time |
 
 ## Key locations
@@ -72,9 +78,9 @@ Chosen once during `/init`; every agent adapts. See the user-facing **[Ticket So
 | `.github/prompts/sdlc/` | Phase prompt files (read from repo at runtime) |
 | `artifacts/` | Discovery knowledge hub |
 | `artifacts/{STORY-KEY}/` | Per-story artifacts (refinement, design, test) |
-| `.sdlc/config.json` | Per-project config: `alm.tool` (JIRA/ADO/LOCAL) + key/site or org/project or key prefix, status map, sprint length, org alias |
+| `.otto/config.json` | Per-project config: `alm.tool` (JIRA/ADO/LOCAL) + key/site or org/project or key prefix, status map, sprint length, org alias |
 | `.claude-plugin/marketplace.json` | Repo-root manifest publishing the `slalom` marketplace, consumed by `claude plugin marketplace add` |
-| `tools/slalom-sdlc/plugin/` | Claude Code plugin source — manifest, `.mcp.json`, `commands/*.md`. The built server is added at package time (`scripts/package-plugin.mjs`), never committed |
+| `tools/otto/plugin/` | Claude Code plugin source — manifest, `.mcp.json`, `commands/*.md`. The built server is added at package time (`scripts/package-plugin.mjs`), never committed |
 
 ## Salesforce framework classes (must exist before writing Apex)
 

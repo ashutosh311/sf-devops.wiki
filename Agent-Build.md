@@ -23,7 +23,7 @@ It handles **both stories and bugs**: for a story it implements the agreed `solu
 
 ## Menu options
 
-Running `@slalom-sdlc /build` with no arguments opens a picker in three steps:
+Running `@otto /build` with no arguments opens a picker in three steps:
 
 1. **Action** — *Build a story* (the flow below), or **Data Dictionary** — reconcile the shared
    object-reference data dictionary to **Physical** fidelity against both the deployed `force-app/`
@@ -33,8 +33,8 @@ Running `@slalom-sdlc /build` with no arguments opens a picker in three steps:
 2. **Mode** (only if you picked "Build a story") — **Local** or **ALM**; see **[Ticket Sources](Ticket-Sources)**.
 3. **Scope** — a specific story key, or everything currently in **Ready for Build**.
 
-**Shortcuts:** typing a story key directly (e.g. `@slalom-sdlc /build PROJ-42`) skips straight
-to ALM mode for that story; typing `@slalom-sdlc /build data-dictionary` (or `dd`) skips
+**Shortcuts:** typing a story key directly (e.g. `@otto /build PROJ-42`) skips straight
+to ALM mode for that story; typing `@otto /build data-dictionary` (or `dd`) skips
 straight to the Data Dictionary flow.
 
 ## What it does
@@ -62,10 +62,10 @@ straight to the Data Dictionary flow.
 
 ## Example use-cases
 
-- **A story just came out of `/design` with an agreed solution.** Run `@slalom-sdlc /build PROJ-42` — it reads the design comment/sub-tasks, scaffolds the trigger/service/selector stack per Slalom standards, deploys, and raises a PR.
+- **A story just came out of `/design` with an agreed solution.** Run `@otto /build PROJ-42` — it reads the design comment/sub-tasks, scaffolds the trigger/service/selector stack per Slalom standards, deploys, and raises a PR.
 - **A bug was triaged and a fix approach agreed in a JIRA comment**, with no formal `/design` run (bugs usually skip `/design`). Run `/build` directly on the bug key — it reads the fix approach from JIRA and implements it.
-- **A build was interrupted halfway.** Re-run `@slalom-sdlc /build PROJ-42` — it resumes from what's already been scaffolded/deployed rather than starting over.
-- **No PM tool connected.** Run `@slalom-sdlc /build STORY-001` — it reads `solution-design.md` from the local backlog folder, implements and deploys the same way, and records progress in `implementation-record.md` only.
+- **A build was interrupted halfway.** Re-run `@otto /build PROJ-42` — it resumes from what's already been scaffolded/deployed rather than starting over.
+- **No PM tool connected.** Run `@otto /build STORY-001` — it reads `solution-design.md` from the local backlog folder, implements and deploys the same way, and records progress in `implementation-record.md` only.
 
 ## Boundaries — what it won't do
 

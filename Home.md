@@ -1,6 +1,8 @@
-# Slalom SDLC — Wiki
+# Slalom Otto — Wiki
 
-Welcome to the knowledge hub for **Slalom SDLC**: the AI-assisted delivery tool that runs a full Salesforce project lifecycle — discovery, refinement, design, build, test, and release — from inside **VS Code / GitHub Copilot** (primary, fully-supported) or **Claude Code** (supported alternative, installed as a plugin).
+Welcome to the knowledge hub for **Slalom Otto**: the AI-assisted delivery tool that runs a full Salesforce project lifecycle — discovery, refinement, design, build, test, and release — from inside **VS Code / GitHub Copilot** (primary, fully-supported) or **Claude Code** (supported alternative, installed as a plugin).
+
+> 🔀 **Used this tool as "Slalom SDLC"?** It was renamed to **Slalom Otto** at v1.0.0. See **[Migrating from Slalom SDLC](Migrating-from-Slalom-SDLC)** — VS Code users just click *Install Update* and switch to `@otto`; other surfaces need a one-time reinstall.
 
 This Wiki is split into **two tracks**. Pick the one that matches what you're here to do.
 
@@ -12,7 +14,7 @@ For consultants, BAs, functional leads, testers, and anyone **delivering a proje
 
 | Start here | What you'll learn |
 |---|---|
-| **[Overview](Overview)** | What Slalom SDLC is, who it's for, and how the phases fit together |
+| **[Overview](Overview)** | What Slalom Otto is, who it's for, and how the phases fit together |
 | **[VS Code Setup](VS-Code-Setup-Guide)** | Step-by-step install & first-run for the **VS Code + GitHub Copilot extension** (written for non-developers) |
 | **[Claude Code Setup](Claude-Code-Setup)** | Step-by-step install & first-run in **Claude Code** — installed as a plugin, not a VSIX |
 | **[GitHub SSH Access Setup](GitHub-SSH-Setup)** | One-time SSH key setup so Claude Code can clone Slalom's private plugin marketplace — written for non-developers |
@@ -28,7 +30,7 @@ For consultants, BAs, functional leads, testers, and anyone **delivering a proje
 
 ## 🛠️ Track B — Building & Maintaining the Tool
 
-For engineers working on the `slalom-sdlc` product itself (the pnpm/TypeScript monorepo in `tools/slalom-sdlc/`).
+For engineers working on the `otto` product itself (the pnpm/TypeScript monorepo in `tools/otto/`).
 
 | Page | What it covers |
 |---|---|

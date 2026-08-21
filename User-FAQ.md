@@ -4,11 +4,11 @@
 
 ## Getting started
 
-**Q: I typed `@slalom-sdlc` but nothing appears.**
-Make sure the **Slalom SDLC** extension is installed and enabled (Extensions view, `Cmd/Ctrl+Shift+X`), and that you're in the **Copilot Chat** panel with an active GitHub Copilot subscription. Reload VS Code after installing.
+**Q: I typed `@otto` but nothing appears.**
+Make sure the **Slalom Otto** extension is installed and enabled (Extensions view, `Cmd/Ctrl+Shift+X`), and that you're in the **Copilot Chat** panel with an active GitHub Copilot subscription. Reload VS Code after installing.
 
-**Q: I don't see the `/` commands after `@slalom-sdlc`.**
-Type `@slalom-sdlc`, then a space, then `/`. If they still don't show, reload the window (Command Palette → "Developer: Reload Window").
+**Q: I don't see the `/` commands after `@otto`.**
+Type `@otto`, then a space, then `/`. If they still don't show, reload the window (Command Palette → "Developer: Reload Window").
 
 **Q: Do I have to be a developer to use this?**
 No. Discovery, refinement, and design are built for functional/less-technical people. Developer knowledge helps most at the `/build` stage.
@@ -22,16 +22,16 @@ No. Discovery, refinement, and design are built for functional/less-technical pe
 Yes — it's installed as a plugin rather than a `.vsix`. See **[Claude Code Setup](Claude-Code-Setup)**.
 
 **Q: How do I install/update it in Claude Code?**
-Install once with `claude plugin marketplace add Slalom/salesforce-devops` then `claude plugin install slalom-sdlc@slalom`. Update later with `claude plugin update slalom-sdlc@slalom`. Full steps in [Claude Code Setup](Claude-Code-Setup).
+Install once with `claude plugin marketplace add Slalom/salesforce-devops` then `claude plugin install otto@slalom`. Update later with `claude plugin update otto@slalom`. Full steps in [Claude Code Setup](Claude-Code-Setup).
 
 **Q: Does `/init` work the same way in Claude Code?**
 Better, in one respect: it asks its questions as proper input forms rather than in chat, so nothing gets paraphrased or skipped. Same questions, same resulting config as VS Code.
 
 **Q: Do I still get instruction updates in Claude Code, like the VS Code daily sync?**
-Yes, but it's a command you run rather than something that happens automatically in the background: `claude plugin update slalom-sdlc@slalom` updates the plugin *and* the delivery instructions together, since they're built into the same package.
+Yes, but it's a command you run rather than something that happens automatically in the background: `claude plugin update otto@slalom` updates the plugin *and* the delivery instructions together, since they're built into the same package.
 
 **Q: I get every command and tool twice in Claude Code.**
-You likely have both the plugin installed **and** an older manual MCP registration from `packages/mcp/setup.sh`. Run `claude mcp remove slalom-sdlc` to drop the manual one.
+You likely have both the plugin installed **and** an older manual MCP registration from `packages/mcp/setup.sh`. Run `claude mcp remove otto` to drop the manual one.
 
 ## Ticket sources
 
@@ -62,12 +62,12 @@ No. Agents run a **resume/review check** and won't blindly redo or overwrite com
 No. Agents present a summary and wait for your explicit approval before updating your PM tool or deploying.
 
 **Q: Where does the tool store its work?**
-In your repo: `artifacts/` (discovery, refinement notes, designs, records) and `.sdlc/config.json` (project settings). Commit these — they're your project's memory.
+In your repo: `artifacts/` (discovery, refinement notes, designs, records) and `.otto/config.json` (project settings). Commit these — they're your project's memory.
 
 ## Instructions & updates
 
 **Q: How do I know I'm on the latest Slalom best practice?**
-The extension auto-syncs instructions daily from GitHub. Check via Command Palette → **"Slalom SDLC: Instruction Status"**, or force it with **"Slalom SDLC: Sync Instructions"**.
+The extension auto-syncs instructions daily from GitHub. Check via Command Palette → **"Slalom Otto: Instruction Status"**, or force it with **"Slalom Otto: Sync Instructions"**.
 
 **Q: I'm offline / on a client machine without repo access. Does it still work?**
 Yes. It uses the instructions bundled into your `.vsix`. You just won't receive new updates until you're back online with repo access.
@@ -87,5 +87,5 @@ No. You only need `sf` (and Node for the MCPs) once you reach design/build/test.
 ## Still stuck?
 
 - Re-read the **[Setup Guide](Setup-Guide)** — most issues are a missing prerequisite.
-- Ask your project lead or the Slalom SDLC maintainers.
+- Ask your project lead or the Slalom Otto maintainers.
 - If it's a build/packaging/typecheck error, that's the **[Developer Troubleshooting](Troubleshooting)** page.

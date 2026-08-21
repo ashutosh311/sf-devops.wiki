@@ -1,10 +1,10 @@
-# GitHub Copilot App Setup — Install Slalom SDLC as a Plugin
+# GitHub Copilot App Setup — Install Slalom Otto as a Plugin
 
-> **Track B · Using the Tool.** A step-by-step, no-assumptions walkthrough for using Slalom SDLC from the **GitHub Copilot app** (or the `copilot` CLI). If you already followed the **[VS Code Setup](VS-Code-Setup-Guide)**, most of this will feel familiar — same agents, same `.sdlc/config.json`, different front door.
+> **Track B · Using the Tool.** A step-by-step, no-assumptions walkthrough for using Slalom Otto from the **GitHub Copilot app** (or the `copilot` CLI). If you already followed the **[VS Code Setup](VS-Code-Setup-Guide)**, most of this will feel familiar — same agents, same `.otto/config.json`, different front door.
 
 This is a **one-time setup** per machine (plus a quick `/init` per project). Now that it installs straight from the marketplace, setup takes **~5 minutes**.
 
-> **VS Code / GitHub Copilot remains the primary, fully-supported way to run Slalom SDLC.** The Copilot app plugin is a supported alternative for teams that prefer it — same engine, same standards, same artifacts. If you're not sure which to use, the [VS Code Setup](VS-Code-Setup-Guide) is the default recommendation.
+> **VS Code / GitHub Copilot remains the primary, fully-supported way to run Slalom Otto.** The Copilot app plugin is a supported alternative for teams that prefer it — same engine, same standards, same artifacts. If you're not sure which to use, the [VS Code Setup](VS-Code-Setup-Guide) is the default recommendation.
 
 ---
 
@@ -39,20 +39,20 @@ You do this **once** — the plugin then works across every project, with no per
    ```
 
    Copilot reads the marketplace manifest committed at `.github/plugin/marketplace.json` on the repo's default branch and registers the **`slalom`** marketplace. *(If prompted to authorise access to the repo, approve it — that's the moment your GitHub access is checked.)*
-7. **Enable the `slalom-sdlc` plugin** — it now appears in the Plugins list under the `slalom` marketplace. Toggle it **on** to install and activate it. Copilot registers the bundled MCP server automatically — nothing else to wire up.
+7. **Enable the `otto` plugin** — it now appears in the Plugins list under the `slalom` marketplace. Toggle it **on** to install and activate it. Copilot registers the bundled MCP server automatically — nothing else to wire up.
 
 That's it — the SDLC agents are now available in every project. Copilot keeps the plugin updated from the marketplace; you can also trigger an update from the same Plugins screen.
 
 > **`Repository not found` or an authorisation prompt you can't complete?** That's a GitHub-access problem, not a plugin problem — confirm you're signed in with an account that can see `Slalom/salesforce-devops`, then retry the **Add marketplace** step.
 
-> **The plugin's agents are _namespaced_ under the plugin name:** `slalom-sdlc:about`, `slalom-sdlc:init`, `slalom-sdlc:discover`, and so on. Use those ids everywhere this guide shows a command.
+> **The plugin's agents are _namespaced_ under the plugin name:** `otto:about`, `otto:init`, `otto:discover`, and so on. Use those ids everywhere this guide shows a command.
 
 ### ✅ Check it worked
 
-Open the agent picker (type `/agent`, or use the agent menu in the composer) and confirm the **`slalom-sdlc:*`** agents are listed — then run:
+Open the agent picker (type `/agent`, or use the agent menu in the composer) and confirm the **`otto:*`** agents are listed — then run:
 
 ```
-/agent slalom-sdlc:about
+/agent otto:about
 ```
 
 You should see a help message describing the available SDLC commands and the active version.
@@ -65,10 +65,10 @@ Prefer the terminal? The same install is two commands, from anywhere:
 
 ```bash
 copilot plugin marketplace add Slalom/salesforce-devops
-copilot plugin install slalom-sdlc@slalom
+copilot plugin install otto@slalom
 ```
 
-The first registers Slalom's marketplace (declared in this repo's `.github/plugin/marketplace.json`); the second installs the `slalom-sdlc` plugin. Both are **user-level**, so the agents are available across **every project** with no per-project setup.
+The first registers Slalom's marketplace (declared in this repo's `.github/plugin/marketplace.json`); the second installs the `otto` plugin. Both are **user-level**, so the agents are available across **every project** with no per-project setup.
 
 > **`Repository not found` or an auth error?** Confirm `copilot auth login` and that your GitHub account can see `Slalom/salesforce-devops`, then re-run the two commands.
 
@@ -77,14 +77,14 @@ The first registers Slalom's marketplace (declared in this repo's `.github/plugi
 
 ### Alternative — zip pack (manual / air-gapped)
 
-If you can't reach the marketplace (offline or restricted network), install from the release zip instead. This installs the same agents **un-namespaced** (`slalom-about`, `slalom-init`, …) — everywhere this guide shows `slalom-sdlc:<name>`, drop the `sdlc:` prefix.
+If you can't reach the marketplace (offline or restricted network), install from the release zip instead. This installs the same agents **un-namespaced** (`slalom-about`, `slalom-init`, …) — everywhere this guide shows `otto:<name>`, drop the `sdlc:` prefix.
 
-1. Download `slalom-sdlc-copilot.zip` from the [latest release](https://github.com/Slalom/salesforce-devops/releases).
+1. Download `otto-copilot.zip` from the [latest release](https://github.com/Slalom/salesforce-devops/releases).
 2. Unzip and run the installer:
 
 ```bash
-unzip slalom-sdlc-copilot.zip -d slalom-sdlc-copilot
-cd slalom-sdlc-copilot
+unzip otto-copilot.zip -d otto-copilot
+cd otto-copilot
 ./install.sh
 ```
 
@@ -92,9 +92,9 @@ The installer runs at **user level** — it places files under `~/.copilot/`, so
 
 | Step | What happens |
 |------|--------------|
-| 1 | Copies the bundled MCP server to `~/.copilot/slalom-sdlc/server.js` |
+| 1 | Copies the bundled MCP server to `~/.copilot/otto/server.js` |
 | 2 | Installs the custom agent profiles to `~/.copilot/agents/slalom-*.agent.md` |
-| 3 | Registers (or merges) the `slalom-sdlc` MCP entry in `~/.copilot/mcp-config.json` |
+| 3 | Registers (or merges) the `otto` MCP entry in `~/.copilot/mcp-config.json` |
 
 All steps are idempotent — re-running `./install.sh` upgrades in place, nothing is duplicated. To install into a non-default Copilot home, set `COPILOT_HOME=/path/to/.copilot ./install.sh`.
 
@@ -119,7 +119,7 @@ Point Copilot at the folder for your Salesforce project — everything the agent
 ## Step 3 — Run `/init` (project setup)
 
 ```
-/agent slalom-sdlc:init
+/agent otto:init
 ```
 
 The init agent runs an interactive setup interview. It will ask you a short sequence of questions in chat:
@@ -131,18 +131,18 @@ The init agent runs an interactive setup interview. It will ask you a short sequ
 | **Delivery settings** | Phases in scope, sprint length, estimation approach, sandbox org alias, Apex coverage threshold | Usually all phases, `2` weeks, `85`% |
 | **Workflow statuses** *(skipped for Local)* | Use defaults, or customise each status name | **Use defaults** unless your JIRA/ADO board uses different names |
 
-If you're re-running `/init` on a project that's already configured, it will read your existing `.sdlc/config.json` and pre-fill everything — it's a reconfigure, not a restart.
+If you're re-running `/init` on a project that's already configured, it will read your existing `.otto/config.json` and pre-fill everything — it's a reconfigure, not a restart.
 
 When it finishes, the following files are created in your project:
 
 ```
-.sdlc/config.json          ← your project settings (PM tool, statuses, org, paths)
+.otto/config.json          ← your project settings (PM tool, statuses, org, paths)
 .vscode/mcp.json           ← Salesforce DX + PM tool MCP config for VS Code / Copilot (if your team also uses it)
 artifacts/                 ← discovery and story artefacts
 devops/standards/          ← Slalom coding standards (Apex, LWC, Git, etc.)
 ```
 
-✅ **Check it worked:** confirm `.sdlc/config.json` exists in your project root and shows your project name and chosen ticket source.
+✅ **Check it worked:** confirm `.otto/config.json` exists in your project root and shows your project name and chosen ticket source.
 
 > **Commit these files** — they are shared across the team and should live in source control.
 
@@ -185,7 +185,7 @@ Nothing to connect — no PM tool MCP was configured. Agents read and write dire
 ## Step 5 — Verify with a safe command
 
 ```
-/agent slalom-sdlc:about
+/agent otto:about
 ```
 
 If you get a friendly overview of the tool, its commands, and the active version — **you're ready**. 🎉
@@ -198,24 +198,24 @@ Pick an agent from Copilot's agent menu (in the app), or type `/agent <name>` (i
 
 | Agent | Phase | What it does |
 |-------|-------|--------------|
-| `slalom-sdlc:about` | Any | Tool overview and command list |
-| `slalom-sdlc:init` | Setup | Set up or reconfigure a project |
-| `slalom-sdlc:discover` | DISCOVER | Map requirements, engagement hub, evidence-backed backlog |
-| `slalom-sdlc:refine` | Sprint -1 | Acceptance criteria, INVEST validation, effort estimate |
-| `slalom-sdlc:design` | Sprint -1 | Org discovery, solution design, PM-tool sub-tasks |
-| `slalom-sdlc:build` | Sprint | Apex/LWC scaffolding, deployment to sandbox |
-| `slalom-sdlc:test` | Sprint +1 | Test classes, Jest tests, coverage validation |
-| `slalom-sdlc:release` | Transition | Deployment runbook, handover checklist, PM-tool transitions |
+| `otto:about` | Any | Tool overview and command list |
+| `otto:init` | Setup | Set up or reconfigure a project |
+| `otto:discover` | DISCOVER | Map requirements, engagement hub, evidence-backed backlog |
+| `otto:refine` | Sprint -1 | Acceptance criteria, INVEST validation, effort estimate |
+| `otto:design` | Sprint -1 | Org discovery, solution design, PM-tool sub-tasks |
+| `otto:build` | Sprint | Apex/LWC scaffolding, deployment to sandbox |
+| `otto:test` | Sprint +1 | Test classes, Jest tests, coverage validation |
+| `otto:release` | Transition | Deployment runbook, handover checklist, PM-tool transitions |
 
 **Typical sprint workflow:**
 
 ```
-/agent slalom-sdlc:discover    ← map requirements, create epics and stories
-/agent slalom-sdlc:refine      ← refine each story: AC, estimates, open questions
-/agent slalom-sdlc:design      ← technical design → solution-design.md
-/agent slalom-sdlc:build       ← scaffold, deploy, raise PR
-/agent slalom-sdlc:test        ← test coverage and validation
-/agent slalom-sdlc:release     ← release notes and deployment checklist
+/agent otto:discover    ← map requirements, create epics and stories
+/agent otto:refine      ← refine each story: AC, estimates, open questions
+/agent otto:design      ← technical design → solution-design.md
+/agent otto:build       ← scaffold, deploy, raise PR
+/agent otto:test        ← test coverage and validation
+/agent otto:release     ← release notes and deployment checklist
 ```
 
 > When running phase agents (`refine`, `design`, `build`, etc.), provide your story key when the agent asks — e.g. `ACME-42` for JIRA, or `#42` for ADO.
@@ -226,36 +226,36 @@ Pick an agent from Copilot's agent menu (in the app), or type `/agent <name>` (i
 
 ## Keeping the plugin up to date
 
-- **Copilot app:** open **Settings → Plugins**, find **`slalom-sdlc`**, and choose **Update** (the app also refreshes it from the marketplace automatically).
-- **CLI:** `copilot plugin update slalom-sdlc`
+- **Copilot app:** open **Settings → Plugins**, find **`otto`**, and choose **Update** (the app also refreshes it from the marketplace automatically).
+- **CLI:** `copilot plugin update otto`
 
 Because the agent instructions are built into the bundled server, **updating the plugin updates both the tool and Slalom's latest delivery instructions together** — no separate sync step required.
 
-> **Zip-pack install?** Download the newer `slalom-sdlc-copilot-<version>.zip`, unzip it, and re-run `./install.sh` — it upgrades in place.
+> **Zip-pack install?** Download the newer `otto-copilot-<version>.zip`, unzip it, and re-run `./install.sh` — it upgrades in place.
 
 ---
 
 ## Uninstalling
 
-- **Copilot app:** open **Settings → Plugins**, toggle **`slalom-sdlc`** off (or **Uninstall**), and remove the **`slalom`** marketplace if you no longer need it.
+- **Copilot app:** open **Settings → Plugins**, toggle **`otto`** off (or **Uninstall**), and remove the **`slalom`** marketplace if you no longer need it.
 - **CLI:**
 
   ```bash
-  copilot plugin uninstall slalom-sdlc
+  copilot plugin uninstall otto
   copilot plugin marketplace remove slalom
   ```
 
 > **Zip-pack install?** Remove it manually instead:
 > ```bash
 > rm ~/.copilot/agents/slalom-*.agent.md
-> rm -rf ~/.copilot/slalom-sdlc
+> rm -rf ~/.copilot/otto
 > ```
-> Then open `~/.copilot/mcp-config.json` in a text editor and remove the `"slalom-sdlc"` entry from the `mcpServers` block.
+> Then open `~/.copilot/mcp-config.json` in a text editor and remove the `"otto"` entry from the `mcpServers` block.
 
 ---
 
 ## Next step
 
-👉 Learn **[which agent to use for what](Agents-Guide)** — every command works the same way, just with `/agent slalom-sdlc:<phase>` instead of `@slalom-sdlc /<phase>`.
+👉 Learn **[which agent to use for what](Agents-Guide)** — every command works the same way, just with `/agent otto:<phase>` instead of `@otto /<phase>`.
 
 Stuck? See the **[FAQ](User-FAQ)**.

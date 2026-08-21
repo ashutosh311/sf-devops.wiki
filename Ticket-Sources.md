@@ -1,6 +1,6 @@
 # Choosing Your Ticket Source — JIRA / Azure DevOps / Local
 
-> **Track A · Using the Tool.** Slalom SDLC works whether your tickets live in JIRA, in Azure DevOps, or nowhere at all. You choose once during **`/init`**, and every agent adapts automatically.
+> **Track A · Using the Tool.** Slalom Otto works whether your tickets live in JIRA, in Azure DevOps, or nowhere at all. You choose once during **`/init`**, and every agent adapts automatically.
 
 ## The three modes
 
@@ -59,7 +59,7 @@ Even on a JIRA/ADO project, if the PM tool connection isn't available when you r
 
 ## Switching sources later
 
-Re-run `@slalom-sdlc /init` and choose a different source. Your existing artifacts stay in place. If you move **from Local to JIRA/ADO**, use the discovery `push-backlog` step to create the tickets from your reviewed backlog.
+Re-run `@otto /init` and choose a different source. Your existing artifacts stay in place. If you move **from Local to JIRA/ADO**, use the discovery `push-backlog` step to create the tickets from your reviewed backlog.
 
 ---
 

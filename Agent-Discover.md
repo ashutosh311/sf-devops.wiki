@@ -32,7 +32,7 @@ Think of it as running a mini consulting engagement inside your repo: it keeps a
 | **Ideate** | Weeks 3–4 | Synthesise current state, analyse and prioritise, check for contradictions |
 | **Plan** | Weeks 5–6 | Build the backlog, review it, then push it to JIRA/ADO |
 
-Invoke a sub-skill directly, e.g. `@slalom-sdlc /discover process-session`, or just run `@slalom-sdlc /discover` on its own and pick from the menu it shows you.
+Invoke a sub-skill directly, e.g. `@otto /discover process-session`, or just run `@otto /discover` on its own and pick from the menu it shows you.
 
 | Sub-skill | What it does |
 |---|---|
@@ -72,7 +72,7 @@ merge rules. Choosing it opens the dictionary prompt pre-filled in Copilot Chat;
 **Agent mode** is selected before pressing Enter, since it needs to read/write files (and, for
 Build's Physical fidelity, query the org).
 
-**Shortcuts** — you don't have to go through the menu: typing `@slalom-sdlc /discover data-dictionary`
+**Shortcuts** — you don't have to go through the menu: typing `@otto /discover data-dictionary`
 (or the shorter `dd` / `datadictionary`) jumps straight to it from any of the four agents.
 
 ## What you get (outcomes)

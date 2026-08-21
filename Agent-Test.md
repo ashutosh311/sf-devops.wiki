@@ -21,7 +21,7 @@
 
 ## Menu options
 
-Running `@slalom-sdlc /test` with no arguments opens a two-step picker:
+Running `@otto /test` with no arguments opens a two-step picker:
 
 1. **Mode** — **Local** or **ALM**; see **[Ticket Sources](Ticket-Sources)**.
 2. **Scope** — a specific story key, or everything currently in **Ready for Test**.
@@ -29,7 +29,7 @@ Running `@slalom-sdlc /test` with no arguments opens a two-step picker:
 Unlike Discover/Refine/Design/Build, `/test` has no Data Dictionary option — the dictionary's
 fidelity ladder stops at Build's **Physical** tier.
 
-**Shortcut:** typing a story key directly (e.g. `@slalom-sdlc /test PROJ-42`) skips straight to
+**Shortcut:** typing a story key directly (e.g. `@otto /test PROJ-42`) skips straight to
 ALM mode for that story.
 
 ## What it does
@@ -51,10 +51,10 @@ ALM mode for that story.
 
 ## Example use-cases
 
-- **A story just came back from `/build` with a PR merged and deployed to sandbox.** Run `@slalom-sdlc /test PROJ-42` — it turns the AC into test cases and walks you through executing each one.
+- **A story just came back from `/build` with a PR merged and deployed to sandbox.** Run `@otto /test PROJ-42` — it turns the AC into test cases and walks you through executing each one.
 - **One AC scenario fails during testing.** The agent raises a defect automatically, links it to the story, and the story stays out of Done until it's resolved and re-tested.
 - **Picking testing back up after a break.** Re-run `/test` on the same story — the resume check shows which test cases are already recorded so you don't redo work.
-- **No PM tool connected.** Run `@slalom-sdlc /test STORY-001` — defects and results are recorded purely in the local `test-execution-record.md`, with no JIRA/ADO interaction.
+- **No PM tool connected.** Run `@otto /test STORY-001` — defects and results are recorded purely in the local `test-execution-record.md`, with no JIRA/ADO interaction.
 
 ## Boundaries — what it won't do
 

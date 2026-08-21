@@ -15,14 +15,14 @@ Common problems and their fixes. Add new entries as you hit them.
 
 **Cause:** your branch is **behind `main`** and is missing a change that altered the
 shared config schema (for example the `jiraKey → pmKey` / ADO-support rename). The
-outdated consumer files no longer match the current `@sdlc/core` types.
+outdated consumer files no longer match the current `@otto/core` types.
 
 **Fix:** rebase the feature branch onto the latest `main`, then re-run `pnpm typecheck`:
 
 ```bash
 git fetch origin
 git rebase origin/main
-cd tools/slalom-sdlc && pnpm install && pnpm typecheck
+cd tools/otto && pnpm install && pnpm typecheck
 ```
 
 ---
@@ -34,7 +34,7 @@ cd tools/slalom-sdlc && pnpm install && pnpm typecheck
 **Fix:** rebuild after any `core` or `mcp` change:
 
 ```bash
-cd tools/slalom-sdlc && pnpm build
+cd tools/otto && pnpm build
 ```
 
 ---
@@ -47,7 +47,7 @@ as loose files. Source edits require a rebuild **and** repackage.
 **Fix:**
 
 ```bash
-cd tools/slalom-sdlc/packages/vscode && pnpm package   # → new .vsix
+cd tools/otto/packages/vscode && pnpm package   # → new .vsix
 ```
 
 Then reinstall the `.vsix`. Note the front-end asymmetry: the **VS Code extension** is the
@@ -66,7 +66,7 @@ at runtime.
 **Fix:** rebuild `core` and the downstream packages:
 
 ```bash
-cd tools/slalom-sdlc && pnpm build
+cd tools/otto && pnpm build
 ```
 
 > Don't confuse `devops/instructions/` (SDLC agent instruction fragments, compiled into `core`)
@@ -74,25 +74,25 @@ cd tools/slalom-sdlc && pnpm build
 
 ---
 
-## Every SDLC command/tool shows up twice in Claude Code
+## Every Otto command/tool shows up twice in Claude Code
 
-**Symptom:** you see both `slalom-sdlc:refine` and `mcp__slalom-sdlc__refine` (or the same tool
+**Symptom:** you see both `otto:refine` and `mcp__otto__refine` (or the same tool
 listed under two different MCP server names) in the same Claude Code session.
 
 **Cause:** the plugin and a manual dev registration (`packages/mcp/setup.sh`, or a hand-added
-`claude mcp add slalom-sdlc`) are both active — both use the plain name `slalom-sdlc`, so they
+`claude mcp add otto`) are both active — both use the plain name `otto`, so they
 coexist instead of one replacing the other.
 
 **Fix:** keep only one. For a normal delivery setup, keep the plugin and drop the manual one:
 
 ```bash
-claude mcp remove slalom-sdlc
+claude mcp remove otto
 ```
 
 For active `core`/`mcp` development, you may prefer the reverse:
 
 ```bash
-claude plugin uninstall slalom-sdlc
+claude plugin uninstall otto
 ```
 
 ---

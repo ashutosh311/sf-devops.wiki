@@ -1,12 +1,12 @@
-# Overview — What is Slalom SDLC?
+# Overview — What is Slalom Otto?
 
 > **Track A · Using the Tool.** Start here, then go to the **[Setup Guide](Setup-Guide)**.
 
 ## In one sentence
 
-Slalom SDLC is a set of **AI agents** that walk a Salesforce feature through its whole delivery lifecycle — from "we have a vague requirement" to "it's designed, built, tested, and released" — while automatically following Slalom's coding standards and updating your project's tickets.
+Slalom Otto is a set of **AI agents** that walk a Salesforce feature through its whole delivery lifecycle — from "we have a vague requirement" to "it's designed, built, tested, and released" — while automatically following Slalom's coding standards and updating your project's tickets.
 
-You talk to it using simple slash commands, either in the **GitHub Copilot Chat** panel in VS Code (`@slalom-sdlc /refine PROJ-42`) or in **Claude Code**, installed as a plugin (`/slalom-sdlc:refine PROJ-42`). Same agents, same standards, same artifacts — pick whichever tool your team already lives in.
+You talk to it using simple slash commands, either in the **GitHub Copilot Chat** panel in VS Code (`@otto /refine PROJ-42`) or in **Claude Code**, installed as a plugin (`/otto:refine PROJ-42`). Same agents, same standards, same artifacts — pick whichever tool your team already lives in.
 
 ## Who is it for?
 

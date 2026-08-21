@@ -38,7 +38,7 @@
 
 ## Example use-cases
 
-- **End of sprint, a batch of stories are all Done.** Run `@slalom-sdlc /release` — it gathers the Done stories automatically, shows you the scope table, and walks through UAT deployment and sign-off before production.
+- **End of sprint, a batch of stories are all Done.** Run `@otto /release` — it gathers the Done stories automatically, shows you the scope table, and walks through UAT deployment and sign-off before production.
 - **A curated release** that isn't simply "everything Done this sprint" (e.g. holding one story back). Give `/release` the explicit list of story keys to include instead of letting it auto-gather.
 - **A UAT deployment fails.** The agent stops and helps diagnose the failure rather than silently retrying or skipping ahead to production.
 - **Local mode / no PM tool.** Run `/release` and provide the story keys manually — release notes are drawn from the local artifacts under `artifacts/04 - Backlog/stories/` and each story's own `artifacts/{STORY-KEY}/` folder instead of a PM tool query.

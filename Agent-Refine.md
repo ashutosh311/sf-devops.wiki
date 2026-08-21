@@ -23,7 +23,7 @@ It is deliberately **not** a technical agent — if you ask it "how should we bu
 
 ## Menu options
 
-Running `@slalom-sdlc /refine` with no arguments opens a picker in three steps:
+Running `@otto /refine` with no arguments opens a picker in three steps:
 
 1. **Action** — *Refine a story* (the flow below), or **Data Dictionary** — build/maintain
    the shared object-reference data dictionary at **Inferred** fidelity (attributes implied
@@ -35,8 +35,8 @@ Running `@slalom-sdlc /refine` with no arguments opens a picker in three steps:
    stories; ALM mode lets you enter a specific key or refine everything currently in
    **Backlog** status.
 
-**Shortcuts:** typing a story key directly (e.g. `@slalom-sdlc /refine PROJ-42`) skips straight
-to ALM mode for that story; typing `@slalom-sdlc /refine data-dictionary` (or `dd`) skips
+**Shortcuts:** typing a story key directly (e.g. `@otto /refine PROJ-42`) skips straight
+to ALM mode for that story; typing `@otto /refine data-dictionary` (or `dd`) skips
 straight to the Data Dictionary flow.
 
 ## What it does
@@ -59,9 +59,9 @@ straight to the Data Dictionary flow.
 
 ## Example use-cases
 
-- **A story just landed from `/discover` and reads like a paragraph of requirements.** Run `@slalom-sdlc /refine PROJ-42` — it will likely flag it as too big and propose a split with AC for each half.
+- **A story just landed from `/discover` and reads like a paragraph of requirements.** Run `@otto /refine PROJ-42` — it will likely flag it as too big and propose a split with AC for each half.
 - **A brownfield story already sitting in your JIRA backlog**, written months ago with no AC. Run `/refine` directly against it — it works the same way regardless of whether the story came from `/discover` or already existed.
-- **No PM tool at all.** Run `@slalom-sdlc /refine STORY-001` — it reads straight from the local backlog folder and writes `refinement-notes.md` there; nothing needs to exist in JIRA or ADO.
+- **No PM tool at all.** Run `@otto /refine STORY-001` — it reads straight from the local backlog folder and writes `refinement-notes.md` there; nothing needs to exist in JIRA or ADO.
 - **A business stakeholder is unsure what "done" means for a feature.** Run `/refine` and use the Gherkin AC it produces as the literal thing to review and sign off in the story review meeting.
 
 ## Boundaries — what it won't do
