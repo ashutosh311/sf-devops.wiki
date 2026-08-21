@@ -1,10 +1,10 @@
 # GitHub Copilot App Setup — Install Slalom SDLC as a Plugin
 
-> **Track B · Using the Tool.** A step-by-step, no-assumptions walkthrough for using Slalom SDLC from the **GitHub Copilot CLI or desktop app**. If you already followed the **[VS Code Setup](VS-Code-Setup-Guide)**, most of this will feel familiar — same agents, same `.sdlc/config.json`, different front door.
+> **Track B · Using the Tool.** A step-by-step, no-assumptions walkthrough for using Slalom SDLC from the **GitHub Copilot app** (or the `copilot` CLI). If you already followed the **[VS Code Setup](VS-Code-Setup-Guide)**, most of this will feel familiar — same agents, same `.sdlc/config.json`, different front door.
 
 This is a **one-time setup** per machine (plus a quick `/init` per project). Now that it installs straight from the marketplace, setup takes **~5 minutes**.
 
-> **VS Code / GitHub Copilot remains the primary, fully-supported way to run Slalom SDLC.** The Copilot CLI / desktop app plugin is a supported alternative for teams that prefer a terminal-first workflow — same engine, same standards, same artifacts. If you're not sure which to use, the [VS Code Setup](VS-Code-Setup-Guide) is the default recommendation.
+> **VS Code / GitHub Copilot remains the primary, fully-supported way to run Slalom SDLC.** The Copilot app plugin is a supported alternative for teams that prefer it — same engine, same standards, same artifacts. If you're not sure which to use, the [VS Code Setup](VS-Code-Setup-Guide) is the default recommendation.
 
 ---
 
@@ -12,40 +12,66 @@ This is a **one-time setup** per machine (plus a quick `/init` per project). Now
 
 | # | Requirement | How to check / get it |
 |---|---|---|
-| 1 | **GitHub Copilot CLI or desktop app** with an active Copilot subscription | Run `copilot --version` to confirm; install / sign in with `copilot auth login` |
+| 1 | **GitHub Copilot app** (desktop) with an active Copilot subscription | Open the app and sign in with your GitHub account. *(Prefer the terminal? The `copilot` CLI works too — check with `copilot --version`.)* |
 | 2 | **Node.js 20+** | Run `node --version`; install the LTS from [nodejs.org](https://nodejs.org) if missing — the SDLC server runs as a Node process and is required from the start |
-| 3 | **GitHub access to `Slalom/salesforce-devops`** | You need to be an org member **and** signed in to Copilot (`copilot auth login`). The marketplace install (Step 1) pulls the plugin from this repo — no zip download and no SSH key needed. |
+| 3 | **GitHub access to `Slalom/salesforce-devops`** | You need to be an org member **and** signed in to the Copilot app (or `copilot auth login` for the CLI). The marketplace install (Step 1) pulls the plugin from this repo — no zip download and no SSH key needed. |
 | 4 | **Salesforce CLI (`sf`)** — only needed for `/build`, `/test`, `/release` | Run `sf --version`; install from [the Salesforce CLI page](https://developer.salesforce.com/tools/salesforcecli) if missing |
 
 > **Just doing discovery or refinement?** You only strictly need items 1–3. The Salesforce CLI matters once you reach design/build.
 
 ---
 
-## Step 1 — Add the marketplace and install the plugin
+## Step 1 — Install the plugin from the marketplace
 
-Run these once, from anywhere (they're not tied to a project folder):
+You do this **once** — the plugin then works across every project, with no per-project setup. The easiest way is straight from the Copilot app UI; a terminal is not required.
+
+### Recommended — GitHub Copilot app (no terminal)
+
+1. **Open the GitHub Copilot app** and make sure you're signed in with your GitHub account (the one that has access to `Slalom/salesforce-devops`).
+2. **Open Settings** — click your avatar / the gear icon and choose **Settings**.
+3. **Go to Plugins** — select the **Plugins** tab in the settings panel. This lists any marketplaces you've added and the plugins available from them.
+4. **Click Install** — this starts the add-a-plugin flow.
+5. **Click "Add marketplace"** — you're telling Copilot where to find Slalom's plugins.
+6. **Paste the GitHub URL** and confirm:
+
+   ```
+   https://github.com/Slalom/salesforce-devops
+   ```
+
+   Copilot reads the marketplace manifest committed at `.github/plugin/marketplace.json` on the repo's default branch and registers the **`slalom`** marketplace. *(If prompted to authorise access to the repo, approve it — that's the moment your GitHub access is checked.)*
+7. **Enable the `slalom-sdlc` plugin** — it now appears in the Plugins list under the `slalom` marketplace. Toggle it **on** to install and activate it. Copilot registers the bundled MCP server automatically — nothing else to wire up.
+
+That's it — the SDLC agents are now available in every project. Copilot keeps the plugin updated from the marketplace; you can also trigger an update from the same Plugins screen.
+
+> **`Repository not found` or an authorisation prompt you can't complete?** That's a GitHub-access problem, not a plugin problem — confirm you're signed in with an account that can see `Slalom/salesforce-devops`, then retry the **Add marketplace** step.
+
+> **The plugin's agents are _namespaced_ under the plugin name:** `slalom-sdlc:about`, `slalom-sdlc:init`, `slalom-sdlc:discover`, and so on. Use those ids everywhere this guide shows a command.
+
+### ✅ Check it worked
+
+Open the agent picker (type `/agent`, or use the agent menu in the composer) and confirm the **`slalom-sdlc:*`** agents are listed — then run:
+
+```
+/agent slalom-sdlc:about
+```
+
+You should see a help message describing the available SDLC commands and the active version.
+
+---
+
+### Alternative — Copilot CLI (terminal)
+
+Prefer the terminal? The same install is two commands, from anywhere:
 
 ```bash
 copilot plugin marketplace add Slalom/salesforce-devops
 copilot plugin install slalom-sdlc@slalom
 ```
 
-The first command registers Slalom's plugin marketplace (declared in this repo's `.github/plugin/marketplace.json`). The second installs the `slalom-sdlc` plugin from it. Both are **user-level**, so the agents are available across **every project** on your machine with no per-project setup. The bundled MCP server is registered automatically from the plugin — you don't wire it up by hand.
+The first registers Slalom's marketplace (declared in this repo's `.github/plugin/marketplace.json`); the second installs the `slalom-sdlc` plugin. Both are **user-level**, so the agents are available across **every project** with no per-project setup.
 
-> **See a `Repository not found` or authentication error here?** That's a GitHub-access problem, not a plugin problem. Confirm you're signed in (`copilot auth login`) and that your GitHub account can see `Slalom/salesforce-devops`, then re-run the two commands.
+> **`Repository not found` or an auth error?** Confirm `copilot auth login` and that your GitHub account can see `Slalom/salesforce-devops`, then re-run the two commands.
 
-> **The plugin's agents are _namespaced_ under the plugin name:** `slalom-sdlc:about`, `slalom-sdlc:init`, `slalom-sdlc:discover`, and so on. Use those ids everywhere this guide shows a command.
-
-### ✅ Check it worked
-
-Run `copilot plugin list` and confirm **`slalom-sdlc@slalom`** is listed and enabled — or launch Copilot and ask an agent for help:
-
-```bash
-copilot
-/agent slalom-sdlc:about
-```
-
-You should see a help message describing the available SDLC commands and the active version.
 
 ---
 
@@ -76,14 +102,15 @@ All steps are idempotent — re-running `./install.sh` upgrades in place, nothin
 
 ## Step 2 — Open your project
 
-Open a terminal session in the folder for your Salesforce project and launch the Copilot CLI:
+Point Copilot at the folder for your Salesforce project — everything the agents do is scoped to this folder (artifacts, standards, and config all land here).
 
-```bash
-cd /path/to/your/project
-copilot
-```
+- **Copilot app:** open the project folder as your workspace / working directory in the app.
+- **CLI:** open a terminal in the folder and launch Copilot:
 
-Everything the agents do is scoped to this folder — artifacts, standards, and config all land here.
+  ```bash
+  cd /path/to/your/project
+  copilot
+  ```
 
 > New or empty project? That's fine — `/init` (next step) scaffolds the standard structure for you.
 
@@ -167,7 +194,7 @@ If you get a friendly overview of the tool, its commands, and the active version
 
 ## Running the agents
 
-Invoke any agent from inside the `copilot` CLI using `/agent <name>`:
+Pick an agent from Copilot's agent menu (in the app), or type `/agent <name>` (in the CLI):
 
 | Agent | Phase | What it does |
 |-------|-------|--------------|
@@ -199,13 +226,10 @@ Invoke any agent from inside the `copilot` CLI using `/agent <name>`:
 
 ## Keeping the plugin up to date
 
-Update in place anytime — no re-download:
+- **Copilot app:** open **Settings → Plugins**, find **`slalom-sdlc`**, and choose **Update** (the app also refreshes it from the marketplace automatically).
+- **CLI:** `copilot plugin update slalom-sdlc`
 
-```bash
-copilot plugin update slalom-sdlc
-```
-
-Because the agent instructions are built into the bundled server, **this single step updates both the tool and Slalom's latest delivery instructions together** — no separate sync step required.
+Because the agent instructions are built into the bundled server, **updating the plugin updates both the tool and Slalom's latest delivery instructions together** — no separate sync step required.
 
 > **Zip-pack install?** Download the newer `slalom-sdlc-copilot-<version>.zip`, unzip it, and re-run `./install.sh` — it upgrades in place.
 
@@ -213,10 +237,13 @@ Because the agent instructions are built into the bundled server, **this single 
 
 ## Uninstalling
 
-```bash
-copilot plugin uninstall slalom-sdlc
-copilot plugin marketplace remove slalom
-```
+- **Copilot app:** open **Settings → Plugins**, toggle **`slalom-sdlc`** off (or **Uninstall**), and remove the **`slalom`** marketplace if you no longer need it.
+- **CLI:**
+
+  ```bash
+  copilot plugin uninstall slalom-sdlc
+  copilot plugin marketplace remove slalom
+  ```
 
 > **Zip-pack install?** Remove it manually instead:
 > ```bash
