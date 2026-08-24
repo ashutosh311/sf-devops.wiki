@@ -5,7 +5,7 @@ How to develop and maintain the **`otto`** tool — the pnpm/TypeScript monorepo
 (primary, supported) and as a Claude Code plugin wrapping the MCP server.
 
 > This page is for **contributors to the tool** (Track B). If you're delivering a Salesforce
-> project *using* the agents, start with the **[Overview](Overview)** and **[Setup Guide](Setup-Guide)**
+> project *using* the agents, start with the **[Overview](Overview)** and **[Setup Guide](VS-Code-Setup-Guide)**
 > in Track A instead. The agents' delivery rules live in the code repo (`AGENTS.md`).
 
 ## 1. Prerequisites

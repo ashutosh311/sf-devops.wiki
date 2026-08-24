@@ -116,6 +116,6 @@ No. You only need `sf` (and Node for the MCPs) once you reach design/build/test.
 
 ## Still stuck?
 
-- Re-read the **[Setup Guide](Setup-Guide)** — most issues are a missing prerequisite.
+- Re-read the **[Setup Guide](VS-Code-Setup-Guide)** — most issues are a missing prerequisite.
 - Ask your project lead or the Slalom Otto maintainers.
 - If it's a build/packaging/typecheck error, that's the **[Developer Troubleshooting](Troubleshooting)** page.

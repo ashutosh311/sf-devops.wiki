@@ -1,6 +1,6 @@
 # Overview — What is Slalom Otto?
 
-> **Track A · Using the Tool.** Start here, then go to the **[Setup Guide](Setup-Guide)**.
+> **Track A · Using the Tool.** Start here, then go to the **[Setup Guide](VS-Code-Setup-Guide)**.
 
 ## In one sentence
 
@@ -75,4 +75,4 @@ Two helper commands sit outside the pipeline:
 
 ## Next step
 
-👉 **[Set it up in VS Code](Setup-Guide)** or **[set it up in Claude Code](Claude-Code-Setup)** (either takes ~10 minutes the first time).
+👉 **[Set it up in VS Code](VS-Code-Setup-Guide)** or **[set it up in Claude Code](Claude-Code-Setup)** (either takes ~10 minutes the first time).

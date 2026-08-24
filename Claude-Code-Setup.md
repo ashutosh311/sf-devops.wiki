@@ -1,10 +1,10 @@
 # Claude Code Setup — Install Slalom Otto as a Plugin
 
-> **Track A · Using the Tool.** A step-by-step, no-assumptions walkthrough for using Slalom Otto from **Claude Code** instead of VS Code. If you already followed the **[Setup Guide](Setup-Guide)** for VS Code, most of this will feel familiar — same agents, same `.otto/config.json`, different front door.
+> **Track A · Using the Tool.** A step-by-step, no-assumptions walkthrough for using Slalom Otto from **Claude Code** instead of VS Code. If you already followed the **[Setup Guide](VS-Code-Setup-Guide)** for VS Code, most of this will feel familiar — same agents, same `.otto/config.json`, different front door.
 
 This is a **one-time setup** per machine (plus a quick `/init` per project). Setup Time ~10 minutes the first time.
 
-> **VS Code / GitHub Copilot remains the primary, fully-supported way to run Slalom Otto.** Claude Code is a supported alternative for teams that prefer it — same engine, same standards, same artifacts. If you're not sure which to use, the [Setup Guide](Setup-Guide) is the default recommendation.
+> **VS Code / GitHub Copilot remains the primary, fully-supported way to run Slalom Otto.** Claude Code is a supported alternative for teams that prefer it — same engine, same standards, same artifacts. If you're not sure which to use, the [Setup Guide](VS-Code-Setup-Guide) is the default recommendation.
 
 ---
 

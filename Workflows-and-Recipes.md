@@ -25,7 +25,7 @@ Run them **in order per story**. Refine/design/build/test operate one story at a
 
 ## Recipe: Start a brand-new project
 
-1. Install the extension and open your project — see the **[Setup Guide](Setup-Guide)**.
+1. Install the extension and open your project — see the **[Setup Guide](VS-Code-Setup-Guide)**.
 2. `@otto /init` — answer the interview, choose your ticket source.
 3. `@otto /discover` — feed it your workshop notes/brief and build the backlog.
 4. Review the backlog, then (JIRA/ADO) push it to your PM tool.

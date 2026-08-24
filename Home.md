@@ -24,7 +24,7 @@ For consultants, BAs, functional leads, testers, and anyone **delivering a proje
 | **[Workflows & Recipes](Workflows-and-Recipes)** | The typical sprint flow plus common "how do I…" recipes |
 | **[FAQ](User-FAQ)** | Plain-language answers and quick fixes |
 
-**Never used it before?** Go **[Overview](Overview) → [Setup Guide](Setup-Guide) → [The Agents](Agents-Guide)** in order.
+**Never used it before?** Go **[Overview](Overview) → [Setup Guide](VS-Code-Setup-Guide) → [The Agents](Agents-Guide)** in order.
 
 ---
 

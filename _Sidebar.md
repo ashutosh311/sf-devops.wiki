@@ -4,7 +4,7 @@
 
 **🧑‍💼 Using the Tool**
 - [Overview](Overview)
-- [Setup Guide](Setup-Guide) (VS Code)
+- [Setup Guide](VS-Code-Setup-Guide) (VS Code)
 - [Claude Code Setup](Claude-Code-Setup)
   - [GitHub SSH Access Setup](GitHub-SSH-Setup)
 - [Github Copilot Setup](Github-Copilot-Setup)

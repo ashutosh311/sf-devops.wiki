@@ -15,7 +15,7 @@ Every command below works identically on both — only the invocation syntax dif
 | I want to… | Use | Full guide |
 |---|---|---|
 | Understand what the tool does | `/about` | — |
-| Set up (or reconfigure) a project | `/init` | **[Setup Guide](Setup-Guide)** |
+| Set up (or reconfigure) a project | `/init` | **[Setup Guide](VS-Code-Setup-Guide)** |
 | Turn workshops/requirements into a backlog | `/discover` | **[Agent-Discover](Agent-Discover)** |
 | Make a story clear and testable | `/refine` | **[Agent-Refine](Agent-Refine)** |
 | Produce the technical solution for a story | `/design` | **[Agent-Design](Agent-Design)** |
@@ -37,7 +37,7 @@ Every command below works identically on both — only the invocation syntax dif
 **When:** once per project (and again if settings change).
 **You provide:** answers to a short interview (project name, ticket source, sprint length, org alias, standards).
 **You get:** `.otto/config.json`, MCP configs, and the standards scaffold.
-**See:** the full walkthrough in the **[Setup Guide](Setup-Guide)** and options in **[Ticket Sources](Ticket-Sources)**.
+**See:** the full walkthrough in the **[Setup Guide](VS-Code-Setup-Guide)** and options in **[Ticket Sources](Ticket-Sources)**.
 
 ---
 
