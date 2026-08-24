@@ -254,6 +254,27 @@ Because the agent instructions are built into the bundled server, **updating the
 
 ---
 
+## Troubleshooting
+
+**"The otto MCP server tool appears disabled or unavailable" (macOS desktop app).**
+The plugin is installed correctly, but the bundled MCP server didn't start. On macOS, an app launched from the **Dock** inherits a minimal `PATH` that often doesn't include your `node` (common with Homebrew's `/opt/homebrew/bin`). The server is launched with `node`, so it fails — the app logs show `failed to spawn MCP server process: No such file or directory (os error 2)`. Give GUI apps a full `PATH`:
+
+```bash
+# Persistent (recommended) — then reboot:
+sudo launchctl config user path "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+
+# Or just for the current login session (no reboot):
+launchctl setenv PATH "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+```
+
+Then **fully quit (Cmd+Q) and relaunch** the app. Check your `node` path first with `which node` and adjust if needed. The same fix repairs any other `node`/`npx`-launched MCP server.
+
+**I see the `otto:*` agents in VS Code, and they error on the MCP server.**
+That's expected: Copilot surfaces this plugin's agents in VS Code too, but **in VS Code you should use the extension's `@otto` chat participant** (`@otto /refine PROJ-42`), not the agent picker. The `otto:*` agents are for the Copilot **app / CLI**. See the [FAQ](User-FAQ).
+
+**`otto:*` agents don't appear at all.**
+Run `copilot plugin list` (CLI) or open **Settings → Plugins** (app) and confirm `otto@slalom` is installed and enabled. Re-add the marketplace if missing (Step 1).
+
 ## Next step
 
 👉 Learn **[which agent to use for what](Agents-Guide)** — every command works the same way, just with `/agent otto:<phase>` instead of `@otto /<phase>`.

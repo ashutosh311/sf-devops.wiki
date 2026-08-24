@@ -6,7 +6,22 @@
 
 Slalom Otto is a set of **AI agents** that walk a Salesforce feature through its whole delivery lifecycle — from "we have a vague requirement" to "it's designed, built, tested, and released" — while automatically following Slalom's coding standards and updating your project's tickets.
 
-You talk to it using simple slash commands, either in the **GitHub Copilot Chat** panel in VS Code (`@otto /refine PROJ-42`) or in **Claude Code**, installed as a plugin (`/otto:refine PROJ-42`). Same agents, same standards, same artifacts — pick whichever tool your team already lives in.
+You talk to it using simple slash commands. Same agents, same standards, same artifacts — pick whichever tool your team already lives in.
+
+## Which surface am I using? (and don't mix the command styles)
+
+Otto ships as **three separate front doors**. They do the same thing, but the way you invoke a command differs — and the two most common support questions come from mixing them up.
+
+| Surface | How you invoke a phase | Under the hood |
+|---|---|---|
+| **VS Code extension** (the `.vsix`) — *primary* | `@otto /refine PROJ-42` in the **Copilot Chat** panel | Runs inside the extension. **No `otto` MCP server involved.** |
+| **GitHub Copilot app / `copilot` CLI** (marketplace plugin) | Pick the **`otto:refine`** agent (namespaced) | Uses the plugin's bundled **`otto` MCP server** (a local Node process). |
+| **Claude Code** (plugin) | `/otto:refine PROJ-42` | Uses the plugin's **`otto` MCP server**. |
+
+> ⚠️ **The two things people trip over:**
+>
+> 1. **In VS Code, use the `@otto` chat participant — not the agent picker.** If you *also* installed the Copilot app plugin on the same machine, its `otto-*` / `otto:*` **agents** show up in VS Code's agent dropdown too. Picking one there tries to reach the MCP server and fails with *"the otto MCP server tool appears disabled or unavailable."* That's the wrong door — type `@otto /refine …` in **Copilot Chat** instead.
+> 2. **The Copilot app/CLI and Claude Code *do* need the `otto` MCP server running.** If a phase agent there says the `otto` server is unavailable, the server didn't start — see the **[FAQ](User-FAQ)** ("Using more than one surface").
 
 ## Who is it for?
 

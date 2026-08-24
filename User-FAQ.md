@@ -33,6 +33,36 @@ Yes, but it's a command you run rather than something that happens automatically
 **Q: I get every command and tool twice in Claude Code.**
 You likely have both the plugin installed **and** an older manual MCP registration from `packages/mcp/setup.sh`. Run `claude mcp remove otto` to drop the manual one.
 
+## Using more than one surface
+
+Otto has three front doors — the **VS Code extension** (`@otto …`), the **GitHub Copilot app / CLI plugin** (`otto:…` agents), and the **Claude Code plugin** (`/otto:…`). They share the same engine, but *how* you invoke a command differs. See the surface cheat-sheet in the **[Overview](Overview)**.
+
+**Q: In VS Code I picked the `otto-refine` (or `otto:refine`) agent and it says "the otto MCP server tool appears disabled or unavailable."**
+You used the wrong door. Those `otto-*` / `otto:*` entries in VS Code's **agent picker** come from the *Copilot app plugin* (if you installed it on this machine) — they are **not** the VS Code extension, and they expect an MCP server the extension doesn't run. In VS Code, don't use the agent picker: type your command against the **`@otto` chat participant** in the **Copilot Chat** panel instead:
+
+```
+@otto /refine WW-6
+```
+
+**Q: Why do I see `otto` agents in VS Code at all if I only wanted the extension?**
+Because you also installed the **GitHub Copilot marketplace plugin** on the same machine. Copilot auto-discovers the plugin's agents everywhere, including VS Code. That's harmless — just remember: in VS Code use `@otto`, and reserve the `otto:*` agents for the Copilot app / CLI.
+
+**Q: In the GitHub Copilot *desktop app* (macOS), refine fails with "otto MCP server unavailable" even though the plugin is installed.**
+The plugin is fine — the problem is that a **Dock-launched app on macOS starts with a minimal `PATH`** that doesn't include your `node`. The bundled server is launched with `node`, so it fails to start (the logs show `failed to spawn MCP server process: No such file or directory (os error 2)`). This is common when `node` was installed via Homebrew (`/opt/homebrew/bin`). Fix it by giving GUI apps a full `PATH`:
+
+```bash
+# Persistent (recommended) — then reboot:
+sudo launchctl config user path "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+
+# Or for the current login session only (no reboot):
+launchctl setenv PATH "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+```
+
+Then **fully quit (Cmd+Q) and relaunch** the Copilot app. Confirm your `node` location first with `which node`; adjust the paths above if it lives elsewhere. (The same fix repairs any other MCP server that launches via `node`/`npx`, e.g. filesystem servers.)
+
+**Q: Do I need the same `/init` twice if I use both VS Code and the Copilot app?**
+No. `/init` writes `.otto/config.json` into the project once; every surface reads the same file. Run it once per project from whichever surface you like.
+
 ## Ticket sources
 
 **Q: We don't use JIRA or Azure DevOps. Can I still use it?**
