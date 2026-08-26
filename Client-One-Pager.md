@@ -10,7 +10,7 @@ delivery lifecycle — from a rough requirement to a designed, built, tested, an
 change — while automatically following Slalom's coding standards and keeping your
 project's tickets (JIRA / Azure DevOps) up to date. Each phase is a simple slash command;
 run them in order, typically one story at a time — though `/refine` and `/design` can
-also be pointed at a whole epic or sprint to work through several stories in one run, and
+also be pointed at a whole epic to work through several stories in one run, and
 `/discover`/`/release` always operate across the backlog or a batch, never a single story.
 
 **No PM tool required.** Every agent also runs in **Local mode** — reading/writing plain
@@ -29,14 +29,14 @@ otherwise the same either way.
 
 ```
 /discover  →  /refine  →  /design  →  /build  →  /test  →  /release
- (backlog)   (story, epic,  (story, epic,  (1 story    (1 story    (batch of
-             or sprint)     or sprint)     or bug)      or bug)     Done stories)
+ (backlog)    (story or    (story or    (1 story    (1 story    (batch of
+              epic)        epic)        or bug)      or bug)     Done stories)
 ```
 
-`/refine` and `/design` scale up from a single story to an epic or a whole sprint — Otto
-just works through every eligible child story in sequence, and `/design` additionally
-publishes one cross-story synthesis page per epic once a batch finishes (see below).
-`/build` and `/test` are always one story or bug at a time. `/discover` and `/release`
+`/refine` and `/design` scale up from a single story to an epic — Otto just works through
+every eligible child story in sequence, and `/design` additionally publishes one
+cross-story synthesis page per epic once a batch finishes (see below). `/build` and
+`/test` are always one story or bug at a time. `/discover` and `/release`
 always work across a backlog or a batch of stories, never a single one.
 
 ## The pipeline, one command at a time
