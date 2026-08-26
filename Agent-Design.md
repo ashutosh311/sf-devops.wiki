@@ -49,7 +49,21 @@ It also supports **Review Mode**: if you run `/design` again on a story that alr
 
 ## Design of record: comment vs. custom field
 
-By default, `/design` posts the **full** solution design (approach, data model, automation, UI/UX, security, test considerations, deployment sequence) as a comment on the story — this remains the design of record `/build` reads, and is unchanged unless you configure otherwise.
+By default, `/design` posts the **full** solution design as a comment on the story — this remains the design of record `/build` reads, and is unchanged unless you configure otherwise. The comment contains:
+
+- A header line (*"Solution Design v1.0 — {date}. Full artifact stored at `solution-design.md`."*)
+- **Approach** — the overall plan in prose
+- **Data Model** — objects/fields created or changed
+- **Business Logic** — Apex/automation design
+- **Process Flow** — a Mermaid sequence diagram (rendered as a fenced `mermaid` code block in ADO, or an ADF `codeBlock` with `language: "mermaid"` in JIRA)
+- **UI/UX** — LWC/page-layout approach
+- **Security & Config** — permission sets, sharing, validation rules
+- **Test Considerations** — what `/build`'s tests need to cover
+- **Deployment Sequence** — the order components must be deployed in
+- **Open Design Questions** — anything still unresolved
+- The **sub-tasks table** (added after sub-tasks are created — see below)
+
+If the comment exceeds the PM tool's size limit, it's split into two sequential comments (Part 1: design + diagram; Part 2: open questions + sub-tasks table).
 
 Projects can opt into a more concise alternative by setting `design.deliverable.storyField` in the project's Otto config to the target custom field:
 
@@ -60,6 +74,28 @@ When configured, the field content is **only** a flat numbered list of build ste
 
 This is **config-file-only** (no interview prompt asks for it) and **additive** — leaving it unset keeps today's full-comment behaviour exactly as-is. It has no effect in **Local mode**, which always writes `solution-design.md` into the story's backlog folder regardless. `/build` checks the configured field first when set, falling back to the comment, sub-tasks, linked design page, and local artifact exactly as before.
 
+## Epic synthesis design (batch runs only)
+
+When `/design` is run at **epic, sprint, or "all Ready for Design"** scope (never for a single story), it also publishes a **cross-story synthesis** — one page **per epic** in scope, produced once after every eligible story under that epic has been designed. This is a readout layered *above* the per-story records, never a replacement for them: `/build` always reads the per-story design of record (comment or custom field) and never reconciles against the synthesis page.
+
+Where it's published depends on the project's configured `design.deliverable.target` (defaults: JIRA → Confluence, ADO → wiki, Local → a markdown file):
+
+- **Confluence (JIRA projects)** — a page titled to include the epic key (e.g. *"{EPIC-KEY} — {epic title} — Solution Design"*), created in the configured space (`design.deliverable.spaceKey`) or under a configured parent page. `/design` searches for an existing page by epic key before creating a new one, and re-fetches immediately before writing to reduce the risk of two runs clobbering each other.
+- **Azure DevOps wiki (ADO projects)** — the wiki-page equivalent, created via `create_wiki_page`/`update_wiki_page` in the configured wiki (`design.deliverable.wikiIdentifier` / `wikiPath`).
+- **Local file** — if write access to Confluence/wiki isn't available, or the project is in Local mode, `/design` falls back to a local markdown file (`{EPIC-KEY}/epic-design.md`, or the equivalent backlog path in Local mode) instead of failing the run.
+- **`pm-comment` target** — synthesis is suppressed entirely; the per-story comments are the whole output.
+
+Whichever target it lands on, the page contains these sections (the project default — overridable via `design.deliverable.sections`), synthesised **across** the epic rather than concatenated per-story:
+
+**Introduction · Traceability · Profile/Perms · Data Model Diagram · Process Diagram · Objects/Fields · UI · Automation · Key Components · Linked Stories**
+
+- **Data Model Diagram** and **Process Diagram** are epic-wide Mermaid diagrams.
+- **Traceability** and **Linked Stories** map each child story to the sections/components it contributes.
+- Every generated section is wrapped in `<!-- otto:managed:{section-slug} -->` markers, so a human's manual edits outside those markers survive the next `/design` run — updates only ever replace content *inside* the markers, never the whole page.
+- A short changelog/version line (*"Rev {n} — {date} — designed {STORY-KEYS}"*) is kept at the top.
+- Every designed child story gets a remote link back to the synthesis page (titled *"Epic Solution Design"*), and the epic itself is linked too — this is how `/build` and developers discover it as cross-story context.
+- You're always shown the section list and target location and asked for explicit go-ahead before the page is created or overwritten (folded into the same approval prompt as the sub-task/comment confirmation).
+
 ## What you get (outcomes)
 
 | Artifact | Where | What it's for |
@@ -67,6 +103,7 @@ This is **config-file-only** (no interview prompt asks for it) and **additive** 
 | `sf-discovery.md` | `artifacts/{STORY-KEY}/` (ALM) or backlog story folder (Local) | What org discovery found — existing objects/fields/automation relevant to this story |
 | `solution-design.md` | Same location | The agreed technical approach: data model, automation, UI, security, test considerations, deployment sequence — this is what `/build` implements |
 | Design of record (PM tool) | Story comment (default) or the configured `design.deliverable.storyField` custom field | The design `/build` reads first — full write-up by default, or a flat build checklist when a story field is configured |
+| Epic synthesis design (batch scope only) | Confluence page (JIRA) / wiki page (ADO) / local `epic-design.md` — per `design.deliverable.target` | Cross-story readout — never the design of record; context for `/build` and developers |
 | Implementation sub-tasks | JIRA/ADO (ALM mode) | The breakdown `/build` works through |
 | Story status → **Ready for Build** | JIRA/ADO (ALM mode only) | Signals `/build` can now pick it up |
 
