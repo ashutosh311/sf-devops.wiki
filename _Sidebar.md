@@ -27,3 +27,4 @@
 
 **📖 Reference**
 - [Glossary](Glossary)
+- [Client One-Pager](Client-One-Pager)
