@@ -168,3 +168,18 @@ repair is needed.*
 
 *(Object, field, and class names above are illustrative only — the actual names Otto
 proposes depend on your org's existing conventions and the real requirement.)*
+
+### Same feature, but run at Epic level instead
+
+Rather than refining/designing AFS-214 on its own, the team could instead point both
+commands at the whole epic once all 4 draft stories exist under it:
+
+| Step | Command | What happens | What you'd see afterwards |
+|---|---|---|---|
+| 2′ | `@otto /refine AFS-200` | Otto expands epic **AFS-200** into its 4 child stories, finds all 4 still unrefined, confirms the list, then refines each one in turn — same INVEST check and AC drafting as running it story-by-story. | AFS-214, AFS-215, AFS-216, and AFS-217 **each** get their own Gherkin AC and move to **Ready for Design**. No epic-level artifact — just 4 refined stories. |
+| 3′ | `@otto /design AFS-200` | Otto expands the epic again, finds all 4 stories now **Ready for Design**, and designs each one in turn (its own `sf-discovery.md`, `solution-design.md`, sub-tasks, design of record) — same as step 3 above, just done 4 times in sequence. **Then**, once all 4 are designed, it publishes one extra artifact the single-story run never produces. | Each of the 4 stories individually reaches **Ready for Build**, same as before. **Plus:** one **epic synthesis design** — e.g. a Confluence page titled *"AFS-200 — Warranty Claims Management — Solution Design"* — summarising the shared `Warranty_Claim__c` data model, the automation and UI across all 4 stories, and which story delivers what. Each of the 4 stories gets a remote link back to this page. `/build` still reads each story's *own* design of record — never this synthesis page. |
+
+*(Otto also accepts a **sprint** key the same way — e.g. `@otto /design SPRINT-14` — which
+behaves identically but can span more than one epic; in that case you'd get one synthesis
+page per epic, e.g. one for AFS-200 and a separate one for any other epic that had
+eligible stories in that sprint.)*
