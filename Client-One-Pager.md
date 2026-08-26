@@ -120,6 +120,28 @@ production. Validates every included story has a merged PR before proceeding.
 - A go-live sign-off checkpoint
 - Production deployment
 
+## Running `/refine` and `/design` on a whole Epic
+
+Both agents normally run **one story at a time**, but you can also point them at an
+**epic key** (or a **sprint**) instead of a single story — useful once `/discover` has
+drafted a batch of stories under an epic and you want to push the whole epic through a
+phase in one go, rather than typing the command per story.
+
+**`/refine {EPIC-KEY}`**
+- Expands the epic into its child stories and refines **every story that isn't refined yet** — one at a time, in sequence.
+- Each story still gets its own full single-story treatment: INVEST check, open-question resolution, and its own Gherkin acceptance criteria.
+- Shows you the list of eligible vs. already-refined stories up front and asks you to confirm (or narrow it) before starting.
+- Stories with unresolved blockers are left as-is (not transitioned) so nothing is lost or silently skipped.
+- Produces: one refined story (with AC, status → **Ready for Design**) per eligible child story. No epic-level artifact is produced — refinement is purely per-story.
+
+**`/design {EPIC-KEY}`**
+- Expands the epic into its child stories and designs **every story eligible by status** (again, one at a time), exactly as a single-story `/design` would — its own `sf-discovery.md`, `solution-design.md`, sub-tasks, and design of record per story.
+- **Plus one extra thing a single-story run never produces:** after every eligible story in the epic is designed, it publishes (or refreshes) a single cross-story **epic synthesis design** — a Confluence page (JIRA projects), an ADO wiki page, or a local file, depending on how the project is configured. This is a readout of the *whole epic's* architecture (data model, process flow, shared objects/automation, and which story contributes what) — it is never the design of record for any individual story, and `/build` never reads from it.
+- A **sprint** run behaves the same way but can span **multiple** epics — in that case you get one synthesis page **per epic**, not one shared page.
+- Produces, per story: the same as a single-story `/design` run. Once per epic in scope: one synthesis design page/file, plus a link back to it from each of that epic's designed stories.
+
+> 💡 Both commands are safe to re-run on the same epic later — they only pick up stories that still need that phase, and the epic synthesis design (from `/design`) is refreshed in place rather than duplicated.
+
 ## Guardrails worth knowing
 
 - Each agent has a **hard boundary** it won't cross — e.g. `/design` never writes Salesforce metadata; `/build` never invents its own acceptance criteria; `/release` never deploys with an unmerged PR in scope.
