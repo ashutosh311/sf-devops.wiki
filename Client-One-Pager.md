@@ -63,6 +63,14 @@ the team, and writes precise Gherkin acceptance criteria everyone can agree on. 
 deliberately non-technical — ask it "how should we build this?" and it will redirect you
 to `/design`.
 
+> **What is INVEST?** A standard checklist for whether a story is ready to build:
+> **I**ndependent (doesn't hard-depend on another unfinished story), **N**egotiable
+> (describes an outcome, not a locked-in spec), **V**aluable (delivers real value, not
+> just a technical task), **E**stimable (the team can size it), **S**mall (fits in a
+> single sprint), **T**estable (has clear pass/fail criteria). A story that fails one of
+> these — e.g. it's too big or bundles two unrelated outcomes — gets split into smaller
+> stories before AC is drafted.
+
 **Produces:**
 - An INVEST-validated story (split into smaller stories if needed)
 - **Gherkin acceptance criteria** attached to the story
