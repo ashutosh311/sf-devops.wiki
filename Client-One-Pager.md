@@ -24,17 +24,6 @@ otherwise the same either way.
 | GitHub Copilot app / CLI | pick the `otto:refine` agent |
 | Claude Code | `/otto:refine PROJ-42` |
 
-## The pipeline, one command at a time
-
-| Command | Persona | What it does | What it produces |
-|---|---|---|---|
-| **`/discover`** | BA · Solution Architect · Functional Lead | Turns workshop notes, transcripts, and client documents into a validated, evidence-backed backlog — before any individual story exists. | A discovery knowledge hub (registers, current/future-state narratives) under `artifacts/`, and — only when asked — epics/stories pushed to JIRA/ADO. |
-| **`/refine`** | BA · Functional Lead · Product Owner | Checks a story is well-formed (INVEST), splits it if too big, resolves open business questions, and writes precise acceptance criteria. | An INVEST-validated story with **Gherkin acceptance criteria**; status moved to **Ready for Design**. |
-| **`/design`** | Technical Architect · Tech Lead | Inspects the org, then designs the concrete technical solution — data model, automation, UI, security, test strategy — and breaks it into implementation sub-tasks. | `sf-discovery.md`, `solution-design.md`, the **design of record** (a full write-up posted as a PM-tool comment by default — or, if configured, a flat build checklist written to a custom field), implementation sub-tasks, status moved to **Ready for Build**. On an epic/sprint/all-eligible run, also a cross-story **synthesis design** (Confluence page / ADO wiki page / local file). |
-| **`/build`** | Salesforce Developer | Implements the agreed solution design as real Salesforce metadata — the only agent allowed to write to `force-app/`. Follows Slalom's standards (trigger framework, logging, feature toggles, selector/service patterns, test coverage) automatically. Also resolves bugs. | Scaffolded/fixed metadata deployed to a sandbox, a pull request, status moved to **Ready for Test**. |
-| **`/test`** | QA Engineer / Tester | Converts each acceptance-criteria scenario into an executable test case and guides you through running it. | Executed test cases, defects raised for failures, status moved to **Done** once everything passes. |
-| **`/release`** | Release Manager · Tech Lead · DevOps | Bundles a set of Done stories into a release candidate and coordinates getting it safely into production, with an explicit human sign-off gate. | UAT deployment, release notes, go-live sign-off, production deployment. |
-
 ## The flow at a glance
 
 ```
@@ -42,8 +31,118 @@ otherwise the same either way.
  (backlog)  (1 story)  (1 story)  (1 story) (1 story)  (batch)
 ```
 
+## The pipeline, one command at a time
+
+### `/discover` — Discovery Agent
+*Persona: Business Analyst · Solution Architect · Functional Lead. Runs across the whole backlog, not one story at a time.*
+
+Turns the messy, early part of a project — workshop transcripts, notes, slides, client
+documents — into a validated, evidence-backed backlog. It keeps a "knowledge hub" of
+registers (pain points, systems, stakeholders, risks), synthesises them into
+current/future-state narratives, and only *then* drafts epics/stories — so everything
+downstream can be traced back to real evidence, not a guess.
+
+**Produces:**
+- A structured discovery knowledge hub under `artifacts/` (registers, current-state and future-state narratives, a draft backlog)
+- Epics/stories pushed to JIRA or ADO — **only** when you explicitly run the push step
+
+### `/refine` — Refinement Agent
+*Persona: BA · Functional Lead · Product Owner. Runs on one story at a time.*
+
+The **functional readiness gate**. Checks a story is well-formed (INVEST — small, testable,
+independently valuable), splits it if it's too big, resolves open business questions with
+the team, and writes precise Gherkin acceptance criteria everyone can agree on. It is
+deliberately non-technical — ask it "how should we build this?" and it will redirect you
+to `/design`.
+
+**Produces:**
+- An INVEST-validated story (split into smaller stories if needed)
+- **Gherkin acceptance criteria** attached to the story
+- Story status moved to **Ready for Design**
+
+### `/design` — Technical Design Agent
+*Persona: Technical Architect · Tech Lead. Runs on one story at a time (or a whole epic/sprint for a batch run).*
+
+The **technical readiness gate**, and the only agent allowed to produce a detailed
+technical solution. Inspects the org (existing objects, fields, automation, permission
+sets) via the Salesforce DX MCP, then designs the concrete approach — data model,
+automation, UI, security, test strategy, deployment sequence — before a single line of
+code is written.
+
+**Produces:**
+- `sf-discovery.md` — what org discovery found
+- `solution-design.md` — the agreed technical approach
+- The **design of record** on the ticket: by default a full write-up posted as a PM-tool comment; or — if the project configures a target field — a flat, sequential build checklist written to that custom field instead
+- Implementation sub-tasks in JIRA/ADO
+- On an epic/sprint/all-eligible batch run: a cross-story **synthesis design** (a Confluence page for JIRA projects, an ADO wiki page, or a local file)
+- Story status moved to **Ready for Build**
+
+### `/build` — Build Agent
+*Persona: Salesforce Developer. Runs on one story or bug at a time.*
+
+Where the agreed solution becomes working Salesforce metadata. The **only** agent allowed
+to write to `force-app/` — everything before it is planning; everything from here on is
+real, deployable code. Applies Slalom's coding standards automatically (CMT-driven
+trigger framework, structured logging, feature toggles, selector/service patterns, 85%+
+test coverage) without needing to be reminded. Handles both stories (implements
+`solution-design.md`) and bugs (resolves the fix from JIRA/ADO first).
+
+**Produces:**
+- Scaffolded or fixed Salesforce metadata (Apex, LWC, flows, objects/fields, etc.) deployed to a sandbox org
+- A pull request
+- Story/bug status moved to **Ready for Test**
+
+### `/test` — QA Agent
+*Persona: QA Engineer · Tester. Runs on one story at a time.*
+
+Closes the loop between what the business agreed (`/refine`'s Gherkin AC) and what was
+actually built (`/build`'s implementation). Converts each acceptance-criteria scenario
+into an executable test case, guides you through running it in the sandbox, and only lets
+the story reach **Done** once everything passes — raising defects for anything that
+doesn't.
+
+**Produces:**
+- Executed test cases, one per AC scenario
+- Defects raised in JIRA/ADO for any failures
+- Story status moved to **Done** once all tests pass
+
+### `/release` — Release Agent
+*Persona: Release Manager · Tech Lead · DevOps. Runs across a set of Done stories, not one at a time.*
+
+The last stop in the pipeline. Bundles everything that's individually been built and
+tested to **Done** into a single release candidate, and coordinates getting it safely
+into production — with an explicit human sign-off gate before anything touches
+production. Validates every included story has a merged PR before proceeding.
+
+**Produces:**
+- UAT deployment
+- Release notes
+- A go-live sign-off checkpoint
+- Production deployment
+
 ## Guardrails worth knowing
 
 - Each agent has a **hard boundary** it won't cross — e.g. `/design` never writes Salesforce metadata; `/build` never invents its own acceptance criteria; `/release` never deploys with an unmerged PR in scope.
 - Coding standards (trigger framework, logging, no hardcoded feature flags, test coverage minimums, commit/branch naming) are applied automatically during `/build` — no need to remind the agent.
 - Every phase hands off with a clear "next command to run" message, so the team always knows what's next.
+
+---
+
+## Worked example — a warranty claims feature
+
+To make this concrete, here's a single feature walked through every command, using a
+fictional client ("Acme Field Services", JIRA project key **AFS**) and a fictional
+requirement: *service agents need to log a warranty claim against an Asset when a covered
+repair is needed.*
+
+| Step | Command | What happens | What you'd see afterwards |
+|---|---|---|---|
+| 1 | `@otto /discover` | Workshop notes about the current paper-based warranty process are dropped into the repo. `/discover` synthesises them and drafts an epic. | Epic **AFS-200 "Warranty Claims Management"** with 4 draft stories, one of them **AFS-214 "Log a warranty claim against an Asset"**, pushed to JIRA on request. |
+| 2 | `@otto /refine AFS-214` | The story is checked against INVEST, business questions ("can a claim be logged without a Case?" → *no, always via a Case*) are resolved, and AC is drafted. | AFS-214 now carries Gherkin AC, e.g. *`Given a Case is linked to a covered Asset, When the agent selects "Log Warranty Claim", Then a Warranty_Claim__c record is created linked to both the Case and the Asset`*. Status → **Ready for Design**. |
+| 3 | `@otto /design AFS-214` | Org discovery finds the existing `Asset` and `Case` objects and no current warranty tracking. The agent designs a new custom object, automation, and UI. | `solution-design.md` proposing a new **`Warranty_Claim__c`** object (fields: `Asset__c`, `Case__c`, `Claim_Status__c`, `Repair_Cost__c`), a validation rule blocking claims on non-covered Assets, a Screen Flow launched from the Case page, and a permission set (`Warranty_Claims_Agent`). Design of record posted to AFS-214 (comment or a build-checklist field, depending on project config). Sub-tasks created. Status → **Ready for Build**. |
+| 4 | `@otto /build AFS-214` | The developer agent scaffolds the object, fields, flow, validation rule, and permission set metadata, following the CMT trigger framework and logging standards, and deploys to a sandbox. | New metadata under `force-app/main/default/objects/Warranty_Claim__c/`, a `WarrantyClaimTriggerHandler.cls`, an `WarrantyClaimServiceTest.cls` at 90% coverage, PR **#128** opened, branch `feat/AFS-214-warranty-claim-object`. Status → **Ready for Test**. |
+| 5 | `@otto /test AFS-214` | Each AC scenario becomes a test case — e.g. logging a claim on a covered vs. non-covered Asset — and is run in the sandbox. | Both test cases pass; a third edge case (claim on an Asset with no Case) fails and a defect **AFS-231** is raised, fixed, and retested. Status → **Done**. |
+| 6 | `@otto /release` (or `@otto /release AFS-214, AFS-215, AFS-216`) | All Done stories for the sprint, including AFS-214, are bundled, PRs confirmed merged, and deployed to UAT. | Release notes for **Sprint 14**, UAT deployment confirmed, sign-off requested from the client's Product Owner, then production deployment once approved. |
+
+*(Object, field, and class names above are illustrative only — the actual names Otto
+proposes depend on your org's existing conventions and the real requirement.)*
