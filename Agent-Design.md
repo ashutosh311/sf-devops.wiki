@@ -10,7 +10,7 @@
 | **Phase / timing** | Sprint −1 (technical readiness gate) — or any time, for brownfield work |
 | **Runs per** | One story at a time |
 | **Input** | A refined story (JIRA key / ADO work-item ID / local backlog Story ID) |
-| **Output** | `sf-discovery.md`, `solution-design.md`, implementation sub-tasks, story moved to **Ready for Build** |
+| **Output** | `sf-discovery.md`, `solution-design.md`, the per-story **design of record** (full write-up as a PM-tool comment by default, or a flat sequential build checklist written to a configured custom field — see [Design of record: comment vs. custom field](#design-of-record-comment-vs-custom-field)), implementation sub-tasks, story moved to **Ready for Build** |
 | **PM tool required?** | No — runs in **Local mode** automatically if JIRA/ADO isn't connected |
 
 ---
@@ -41,10 +41,24 @@ straight to the Data Dictionary flow.
 2. **Detects greenfield vs brownfield.** If `refinement-notes.md` already exists locally, it treats this as greenfield (built on `/refine`'s output). If not, it's brownfield — all context is gathered fresh from your PM tool and the org itself.
 3. **Runs org discovery.** Inspects your Salesforce org (existing objects, fields, automation, flows, permission sets relevant to the story) via the Salesforce DX MCP, and records findings in `sf-discovery.md`.
 4. **Produces the solution design.** Working from the AC and the org discovery, it designs the concrete approach: data model changes, automation (trigger/flow) design, UI/LWC approach, security model, test strategy, and deployment sequencing — written to `solution-design.md`.
-5. **Scaffolds implementation sub-tasks** in your PM tool (or notes them locally), one per logical chunk of work, so `/build` has a clear checklist to work through.
-6. **Transitions the story to Ready for Build** (ALM mode) once the design is complete, and stops — it hands off rather than continuing into implementation.
+5. **Posts the design of record to your PM tool.** By default this is the full solution design posted as a comment on the story. If the project's Otto config sets `design.deliverable.storyField`, it instead writes a **flat, sequential, numbered build checklist** (one step per component to create/change, in build-dependency order — data model → automation/validation → UI → security) to that custom field, with a trailing link back to the full `solution-design.md` for anyone who needs the full rationale. See **[Design of record: comment vs. custom field](#design-of-record-comment-vs-custom-field)** below.
+6. **Scaffolds implementation sub-tasks** in your PM tool (or notes them locally), one per logical chunk of work, so `/build` has a clear checklist to work through.
+7. **Transitions the story to Ready for Build** (ALM mode) once the design is complete, and stops — it hands off rather than continuing into implementation.
 
 It also supports **Review Mode**: if you run `/design` again on a story that already has a `solution-design.md` but wasn't transitioned, it gap-checks the existing design instead of rewriting it from scratch.
+
+## Design of record: comment vs. custom field
+
+By default, `/design` posts the **full** solution design (approach, data model, automation, UI/UX, security, test considerations, deployment sequence) as a comment on the story — this remains the design of record `/build` reads, and is unchanged unless you configure otherwise.
+
+Projects can opt into a more concise alternative by setting `design.deliverable.storyField` in the project's Otto config to the target custom field:
+
+- **JIRA** — the field's key (e.g. `customfield_10050`), typically a "Solution Description"-style field. Written via `contentFormat: adf`.
+- **ADO** — the field's reference name. Written as HTML/Markdown (ADO has no ADF).
+
+When configured, the field content is **only** a flat numbered list of build steps — no section headers, no restated requirements/AC, no open-questions or risk call-outs. Each step names the exact component (real/proposed API name); multi-part steps (e.g. several changes to one flow) nest as a numbered sub-list rather than becoming separate top-level steps; a blocking open question is folded into its step as a clause instead of a separate note. One trailing paragraph may link to the full `solution-design.md` (and, on a batch run, the epic synthesis design) for anyone who needs the complete rationale.
+
+This is **config-file-only** (no interview prompt asks for it) and **additive** — leaving it unset keeps today's full-comment behaviour exactly as-is. It has no effect in **Local mode**, which always writes `solution-design.md` into the story's backlog folder regardless. `/build` checks the configured field first when set, falling back to the comment, sub-tasks, linked design page, and local artifact exactly as before.
 
 ## What you get (outcomes)
 
@@ -52,6 +66,7 @@ It also supports **Review Mode**: if you run `/design` again on a story that alr
 |---|---|---|
 | `sf-discovery.md` | `artifacts/{STORY-KEY}/` (ALM) or backlog story folder (Local) | What org discovery found — existing objects/fields/automation relevant to this story |
 | `solution-design.md` | Same location | The agreed technical approach: data model, automation, UI, security, test considerations, deployment sequence — this is what `/build` implements |
+| Design of record (PM tool) | Story comment (default) or the configured `design.deliverable.storyField` custom field | The design `/build` reads first — full write-up by default, or a flat build checklist when a story field is configured |
 | Implementation sub-tasks | JIRA/ADO (ALM mode) | The breakdown `/build` works through |
 | Story status → **Ready for Build** | JIRA/ADO (ALM mode only) | Signals `/build` can now pick it up |
 
@@ -72,6 +87,7 @@ It also supports **Review Mode**: if you run `/design` again on a story that alr
 
 - Treat `solution-design.md` as the contract between design and build — if `/build` later hits something not covered by it, that's a sign to update the design rather than let the developer improvise.
 - For brownfield stories with a lot of existing org complexity, expect `/design` to take longer on org discovery — it's being thorough on purpose.
+- If your team wants a short, actionable build checklist on the ticket itself (rather than the full write-up as a comment), set `design.deliverable.storyField` in your Otto config once — every subsequent `/design` run then writes the concise checklist there instead.
 
 ---
 
