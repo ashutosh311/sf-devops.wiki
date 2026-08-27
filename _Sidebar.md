@@ -27,4 +27,4 @@
 
 **📖 Reference**
 - [Glossary](Glossary)
-- [Client One-Pager](Client-One-Pager)
+- [Otto Overview (for Clients)](Otto-Overview-for-Clients)
