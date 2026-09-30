@@ -35,6 +35,7 @@ For engineers working on the `otto` product itself (the pnpm/TypeScript monorepo
 | Page | What it covers |
 |---|---|
 | **[Contributing & Maintaining](Getting-Started)** | Dev loop, architecture, debugging the extension/MCP, conventions |
+| **[Spec-Driven Development](Spec-Driven-Development)** | How every Otto feature and bug is built with GitHub Spec Kit — workflow, commands, worked examples |
 | **[Architecture Decisions](Architecture-Decisions)** | Lightweight ADRs explaining key design choices |
 | **[Release Runbook](Release-Runbook)** | Building/packaging the VSIX, CLI binaries, instruction bundle |
 | **[Developer Troubleshooting](Troubleshooting)** | Build/typecheck/packaging errors and fixes |

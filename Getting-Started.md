@@ -8,6 +8,10 @@ How to develop and maintain the **`otto`** tool — the pnpm/TypeScript monorepo
 > project *using* the agents, start with the **[Overview](Overview)** and **[Setup Guide](VS-Code-Setup-Guide)**
 > in Track A instead. The agents' delivery rules live in the code repo (`AGENTS.md`).
 
+> 📐 **Otto is developed spec-first.** Every feature and bug fix goes through GitHub Spec Kit
+> (`/speckit-specify` → … → `/speckit-converge`, or `/speckit-bug-assess` → `-fix` → `-test`).
+> Read **[Spec-Driven Development](Spec-Driven-Development)** before starting work.
+
 ## 1. Prerequisites
 
 - **Node.js** (LTS) and **pnpm** — the workspace uses pnpm workspaces (`workspace:*` deps).
@@ -164,10 +168,14 @@ See the **[Release Runbook](Release-Runbook)** for building the VSIX, CLI binari
 
 ## 9. Conventions
 
-- **Branch:** `{type}/{JIRA-KEY}-{short-description}` — e.g. `fix/PROJ-123-tile-wide-pdfs`.
+- **Backlog:** GitHub Issues on `Slalom/salesforce-devops` (use the *Otto — feature* / *Otto — bug* forms).
+- **Spec first:** features need a `tools/otto/specs/NNN-name/` folder, bugs a `tools/otto/.specify/bugs/<slug>/`
+  report, both in the same PR as the code — see [Spec-Driven Development](Spec-Driven-Development).
+- **Branch:** `{type}/GH-{issue}-{short-description}` — e.g. `feat/GH-86-configurable-status-transitions`.
 - **Commit:** Conventional Commits `type(scope): summary` (≤72 chars). Types:
   `feat fix refactor test chore docs style perf revert ci`.
-- Run `pnpm typecheck` **before** raising a PR; a red typecheck is a blocking failure.
+- Run `pnpm -r build`, `pnpm -r typecheck`, and (for template/engine/schema changes) `cd packages/core && npm test`
+  **before** raising a PR; any failure is blocking.
 
 ## Troubleshooting
 

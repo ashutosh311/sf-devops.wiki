@@ -21,6 +21,7 @@
 
 **🛠️ Building the Tool**
 - [Contributing & Maintaining](Getting-Started)
+- [Spec-Driven Development](Spec-Driven-Development)
 - [Architecture Decisions](Architecture-Decisions)
 - [Release Runbook](Release-Runbook)
 - [Dev Troubleshooting](Troubleshooting)

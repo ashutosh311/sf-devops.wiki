@@ -175,3 +175,21 @@ The canonical agent templates live in `copilot/agents/*.agent.md`. The repo-leve
 Machine-local and repo-local state migrate automatically: `~/.slalom-sdlc/` → `~/.otto/` is a one-time move at startup (rename, with a cross-device copy-then-remove fallback so the unsent usage queue is never orphaned), and the committed `.sdlc/config.json` is read-both — new projects create `.otto/`, existing ones keep `.sdlc/` so teammates on the old version aren't broken.
 
 **Consequence:** ⚠️ **Do not "tidy" the frozen `slalom-sdlc` ext name, the `slalom.slalom-sdlc` participant id, or the `slalom-sdlc-*.vsix` asset prefix.** They look like leftovers from the old name but are load-bearing — changing any of them silently orphans every installed VS Code extension from its update channel. Non-VS-Code surfaces (Claude plugin, Copilot marketplace/pack, hand-registered MCP, CLI) have their namespace tied to the tool name, so they require a one-time reinstall under `otto` — see **[Migrating from Slalom SDLC](Migrating-from-Slalom-SDLC)**.
+
+---
+
+## ADR-010 — Otto is developed spec-first with GitHub Spec Kit
+
+**Context:** Otto features and fixes were largely built by ad-hoc prompting ("vibe coding"). Intent lived in chat sessions, each contributor prompted differently, and gaps surfaced late as multi-round PR review rework. Otto also has cross-cutting rules (core is the source of truth, parity across VS Code / Claude / Copilot / CLI and JIRA / ADO / LOCAL, IP protection, generated artifacts) that are easy to miss in a chat.
+
+**Decision:** develop Otto with **[GitHub Spec Kit](https://github.com/github/spec-kit)** (`specify-cli` pinned at 1.0.13):
+
+- A **constitution** (`tools/otto/.specify/memory/constitution.md`) codifies Otto's architecture and quality rules; every plan is checked against it.
+- **Features** run `specify → clarify → plan → tasks → analyze → implement → converge`, with artifacts in `tools/otto/specs/NNN-name/`. **Bugs** run the `bug` extension's `assess → fix → test`, with reports in `tools/otto/.specify/bugs/<slug>/`.
+- An Otto **spec template override** makes every spec state its GitHub issue, release impact (MAJOR/MINOR/PATCH), surface and PM-mode impact, and verification approach.
+- **Backlog = GitHub Issues** (feature and bug issue forms); a PR template enforces spec links and quality gates.
+- The Spec Kit project is rooted at **`tools/otto/`**, not the repo root, so the `/speckit-*` skills don't load during Salesforce delivery work and aren't inherited by client projects modelled on this repo. Agents must be launched from `tools/otto/`.
+- Both **Copilot** (default) and **Claude Code** integrations are installed. The `git` extension is not installed, because its `NNN-name` branch naming conflicts with `{type}/GH-{issue}-…`.
+- **Spec persistence = flow-forward:** completed specs are immutable change records; `DESIGN.md` / `DESIGN-mcp.md` remain the living architecture and must be updated by any feature that changes it.
+
+**Consequence:** each change carries a small upfront cost (spec, plan, review) in exchange for less rework and traceability from issue → spec → PR → release. Typo/docs-only, dependency-only, and CI-only changes are exempt. Contributors need Python 3.11+, `uv`, and `specify-cli` alongside Node/pnpm. The adoption also serves as a learning vehicle for spec-driven practices before recommending them on client projects. See **[Spec-Driven Development](Spec-Driven-Development)**.
